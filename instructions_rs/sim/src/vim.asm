@@ -304,6 +304,8 @@ normal_mode_key_update {
 	jeq right_case, MAR
 	cmp X, 'i'
 	jeq insert_case, MAR
+	cmp X, 't'
+	jeq redraw_case, MAR
 	jmp key_else, MAR
 
 	; IF key == enter
@@ -340,10 +342,16 @@ normal_mode_key_update {
 		mv Y, 0
 		jmp call_move_cursor, MAR
 	}
+	
+	call_move_cursor {
+		jsr(move_cursor)
+		jmp key_cases_end, MAR
+	}
 
-	call_move_cursor:
-	jsr(move_cursor)
-	jmp key_cases_end, MAR
+	redraw_case {
+		jsr(redraw_screen_from_text)
+		jmp key_cases_end, MAR
+	}
 
 	insert_case {
 		; switch to insert mode
@@ -1067,6 +1075,124 @@ draw_character_with_cursor_at_xy {
 	load_stack_ptr()
 
 	ret(MAR)
+}
+
+
+redraw_screen_from_text {
+	save_stack_ptr()
+
+	; must setup correct mar addr
+	lw Y, SCREEN_TEXT_OFFSET, MAR
+
+; aout value Some(480e) from PC
+; rom read: Some(8) from 480e
+; low to high clk
+; load 8 into IR2
+; high to low clk
+; opcode_addr: 42a2
+; load 81 into OPCODE_LATCH1
+; load 8b into OPCODE_LATCH2
+; increment PC
+; aout value Some(ae88) from SP
+; ram read None from 2e88
+; low to high clk
+
+	; shift 3 times
+	shl Y
+	shl Y
+	shl Y
+	mv SpLo, Y
+	mv SpHi, 0
+
+	; shift 3 more times
+	add SpLo, SpLo
+	adc SpHi, SpHi
+
+	add SpLo, SpLo
+	adc SpHi, SpHi
+
+	add SpLo, SpLo
+	adc SpHi, SpHi
+
+	; put Sp in right page
+	add SpHi, high_byte(TEXT_ASCII_STATE)
+
+	mv X, 0
+	mv Y, 0
+
+	; loop 40 times
+	mv Z, 40
+
+	loop {
+		; forward symbol to function
+		global _draw_character_at_xy = draw_character_at_xy
+		fn update_1_character(){
+			return {
+				; get color and ascii data for curr character
+				let difference = high_byte(TEXT_COLOR_STATE) - high_byte(TEXT_ASCII_STATE)
+				lw A, SP
+				sw A, CURR_CHAR_DRAW_PTR, MAR
+
+				; add to get to color
+				add SpHi, difference
+				lw A, SP
+				sw A, CURR_COLOR_DRAW_PTR, MAR
+
+				; take off to go back to ascii
+				sub SpHi, difference
+
+				save_stack_ptr_2()
+				load_stack_ptr()
+				push X
+				push Y
+				push Z
+				jsr(_draw_character_at_xy)
+				pop Z
+				pop Y
+				pop X
+				save_stack_ptr()
+				load_stack_ptr_2()
+
+				inc SP
+				add X, 1
+			}
+		}
+
+		fn update_2_characters(){
+			return {
+				update_1_character()
+				update_1_character()
+			}
+		}
+
+		fn update_10_characters(){
+			return {
+				update_2_characters()
+				update_2_characters()
+				update_2_characters()
+				update_2_characters()
+				update_2_characters()
+			}
+		}
+
+		update_10_characters()
+		update_10_characters()
+		update_10_characters()
+		update_10_characters()
+
+		; put sp on next line
+		add SpLo, (1 << 6) - 40
+		adc SpHi, 0
+		
+		mv X, 0
+		add Y, 1
+
+		sub Z, 1
+		lda MAR, loop
+		jnz Z, MAR
+	}
+
+	load_stack_ptr()
 }
 
 
