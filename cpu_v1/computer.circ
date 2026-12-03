@@ -480,34 +480,34 @@
       <a name="facing" val="south"/>
       <a name="value" val="0x0"/>
     </comp>
-    <comp lib="0" loc="(2450,2030)" name="Splitter">
+    <comp lib="0" loc="(2450,2020)" name="Splitter">
       <a name="appear" val="center"/>
-      <a name="bit0" val="none"/>
-      <a name="bit1" val="none"/>
-      <a name="bit2" val="none"/>
+      <a name="bit0" val="6"/>
+      <a name="bit1" val="5"/>
       <a name="bit3" val="none"/>
-      <a name="bit4" val="1"/>
-      <a name="bit5" val="2"/>
-      <a name="bit6" val="5"/>
-      <a name="bit7" val="6"/>
+      <a name="bit4" val="none"/>
+      <a name="bit5" val="none"/>
+      <a name="bit6" val="none"/>
+      <a name="bit7" val="1"/>
       <a name="facing" val="south"/>
       <a name="fanout" val="8"/>
       <a name="incoming" val="8"/>
       <a name="spacing" val="2"/>
     </comp>
-    <comp lib="0" loc="(2450,2030)" name="Tunnel">
+    <comp lib="0" loc="(2450,2020)" name="Tunnel">
       <a name="facing" val="south"/>
       <a name="label" val="UCODE_ROM1"/>
       <a name="width" val="8"/>
     </comp>
     <comp lib="0" loc="(2450,2390)" name="Splitter">
       <a name="appear" val="center"/>
-      <a name="bit0" val="6"/>
-      <a name="bit1" val="5"/>
-      <a name="bit3" val="1"/>
-      <a name="bit4" val="none"/>
-      <a name="bit5" val="none"/>
-      <a name="bit6" val="none"/>
+      <a name="bit0" val="none"/>
+      <a name="bit1" val="none"/>
+      <a name="bit2" val="none"/>
+      <a name="bit3" val="6"/>
+      <a name="bit4" val="5"/>
+      <a name="bit5" val="2"/>
+      <a name="bit6" val="1"/>
       <a name="bit7" val="none"/>
       <a name="facing" val="north"/>
       <a name="fanout" val="8"/>
@@ -732,13 +732,13 @@
     </comp>
     <comp lib="0" loc="(2930,2040)" name="Splitter">
       <a name="appear" val="center"/>
-      <a name="bit0" val="none"/>
-      <a name="bit1" val="none"/>
-      <a name="bit2" val="none"/>
+      <a name="bit0" val="5"/>
+      <a name="bit1" val="2"/>
+      <a name="bit2" val="1"/>
       <a name="bit3" val="none"/>
-      <a name="bit4" val="1"/>
-      <a name="bit5" val="2"/>
-      <a name="bit6" val="5"/>
+      <a name="bit4" val="none"/>
+      <a name="bit5" val="none"/>
+      <a name="bit6" val="none"/>
       <a name="bit7" val="6"/>
       <a name="facing" val="south"/>
       <a name="fanout" val="8"/>
@@ -752,12 +752,11 @@
     </comp>
     <comp lib="0" loc="(2930,2380)" name="Splitter">
       <a name="appear" val="center"/>
-      <a name="bit0" val="6"/>
-      <a name="bit1" val="5"/>
+      <a name="bit0" val="none"/>
+      <a name="bit1" val="none"/>
+      <a name="bit2" val="none"/>
       <a name="bit3" val="1"/>
-      <a name="bit4" val="none"/>
-      <a name="bit5" val="none"/>
-      <a name="bit6" val="none"/>
+      <a name="bit4" val="2"/>
       <a name="bit7" val="none"/>
       <a name="facing" val="north"/>
       <a name="fanout" val="8"/>
@@ -4098,10 +4097,7 @@
     <comp lib="9" loc="(1885,2050)" name="Text">
       <a name="text" val="WRITE 0"/>
     </comp>
-    <comp lib="9" loc="(2530,1895)" name="Text">
-      <a name="text" val="TODO: reg inputs are undefined for now"/>
-    </comp>
-    <comp lib="9" loc="(2597,860)" name="Text">
+    <comp lib="9" loc="(2595,860)" name="Text">
       <a name="text" val="TODO: pull up resistors on all OE 245 to avoid bus contention on startup"/>
     </comp>
     <comp lib="9" loc="(2605,1060)" name="Text">
@@ -4122,28 +4118,28 @@
     <comp lib="9" loc="(3730,2075)" name="Text">
       <a name="text" val="BOUT 1"/>
     </comp>
-    <comp lib="9" loc="(3771,800)" name="Text">
+    <comp lib="9" loc="(3770,800)" name="Text">
       <a name="text" val="25.175 Mhz clock"/>
     </comp>
-    <comp lib="9" loc="(3775,673)" name="Text">
+    <comp lib="9" loc="(3775,670)" name="Text">
       <a name="text" val="TODO: rework when working on video again"/>
     </comp>
     <comp lib="9" loc="(3825,845)" name="Text">
       <a name="text" val="OR"/>
     </comp>
-    <comp lib="9" loc="(3892,1141)" name="Text">
+    <comp lib="9" loc="(3890,1140)" name="Text">
       <a name="text" val="used to stop very first step increase to let first step of instruction load before starting program"/>
     </comp>
-    <comp lib="9" loc="(4103,1028)" name="Text">
+    <comp lib="9" loc="(4100,1025)" name="Text">
       <a name="text" val="requires rewiring in hardware"/>
     </comp>
-    <comp lib="9" loc="(4584,1345)" name="Text">
+    <comp lib="9" loc="(4580,1345)" name="Text">
       <a name="text" val="switch in hardware"/>
     </comp>
-    <comp lib="9" loc="(4586,1295)" name="Text">
+    <comp lib="9" loc="(4585,1295)" name="Text">
       <a name="text" val="button in hardware"/>
     </comp>
-    <comp lib="9" loc="(4597,1395)" name="Text">
+    <comp lib="9" loc="(4595,1395)" name="Text">
       <a name="text" val="555 timer in hardware"/>
     </comp>
     <comp lib="9" loc="(4690,1120)" name="Text">
@@ -4176,7 +4172,7 @@
     <comp lib="9" loc="(6650,1065)" name="Text">
       <a name="text" val="ir6 = a6"/>
     </comp>
-    <comp lib="9" loc="(6783,621)" name="Text">
+    <comp lib="9" loc="(6780,620)" name="Text">
       <a name="text" val="wire-and"/>
     </comp>
     <comp lib="9" loc="(7070,260)" name="Text">
@@ -4185,16 +4181,16 @@
     <comp lib="9" loc="(7140,245)" name="Text">
       <a name="text" val="only need to reserve one spot for both sub and sbc to reverse the bit"/>
     </comp>
-    <comp lib="9" loc="(7156,1780)" name="Text">
+    <comp lib="9" loc="(7155,1780)" name="Text">
       <a name="text" val="15th bit doesn't get used for addressing, only for selecting ram/rom"/>
     </comp>
-    <comp lib="9" loc="(7168,1744)" name="Text">
+    <comp lib="9" loc="(7165,1740)" name="Text">
       <a name="text" val="ram/rom[i] = abus[15 - i], 1 &lt;= i &lt;= 14"/>
     </comp>
-    <comp lib="9" loc="(7174,1715)" name="Text">
+    <comp lib="9" loc="(7170,1715)" name="Text">
       <a name="text" val="ram/rom[0] = abus[0], i = 0"/>
     </comp>
-    <comp lib="9" loc="(7178,1690)" name="Text">
+    <comp lib="9" loc="(7175,1690)" name="Text">
       <a name="text" val="hardware ended up with weird messed up wiring layout:"/>
     </comp>
     <comp lib="9" loc="(7745,1545)" name="Text">
@@ -4487,13 +4483,13 @@
     <wire from="(2390,1190)" to="(2390,1340)"/>
     <wire from="(2390,1430)" to="(2390,1500)"/>
     <wire from="(2390,1500)" to="(2390,1580)"/>
-    <wire from="(2390,2050)" to="(2390,2160)"/>
+    <wire from="(2390,2040)" to="(2390,2160)"/>
     <wire from="(2390,2240)" to="(2390,2370)"/>
     <wire from="(240,1970)" to="(240,2230)"/>
     <wire from="(240,2230)" to="(420,2230)"/>
     <wire from="(2410,1430)" to="(2410,1490)"/>
     <wire from="(2410,1490)" to="(2410,1580)"/>
-    <wire from="(2410,2050)" to="(2410,2160)"/>
+    <wire from="(2410,2040)" to="(2410,2160)"/>
     <wire from="(2410,2240)" to="(2410,2370)"/>
     <wire from="(2430,1190)" to="(2430,1340)"/>
     <wire from="(2430,1430)" to="(2430,1580)"/>
@@ -4504,11 +4500,11 @@
     <wire from="(2450,2240)" to="(2450,2340)"/>
     <wire from="(2470,1190)" to="(2470,1340)"/>
     <wire from="(2470,1430)" to="(2470,1580)"/>
-    <wire from="(2470,2050)" to="(2470,2160)"/>
+    <wire from="(2470,2040)" to="(2470,2160)"/>
     <wire from="(2470,2240)" to="(2470,2370)"/>
     <wire from="(2490,1190)" to="(2490,1340)"/>
     <wire from="(2490,1430)" to="(2490,1580)"/>
-    <wire from="(2490,2050)" to="(2490,2160)"/>
+    <wire from="(2490,2040)" to="(2490,2160)"/>
     <wire from="(2490,2240)" to="(2490,2360)"/>
     <wire from="(2490,2360)" to="(2490,2370)"/>
     <wire from="(2490,2360)" to="(2530,2360)"/>
@@ -9381,11 +9377,11 @@
       <a name="width" val="16"/>
     </comp>
     <comp lib="0" loc="(2670,790)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="FLAG_BIN_EN"/>
+      <a name="label" val="FLAG_WRITE"/>
     </comp>
     <comp lib="0" loc="(2670,790)" name="Tunnel">
-      <a name="label" val="FLAG_WRITE"/>
+      <a name="facing" val="east"/>
+      <a name="label" val="FLAG_BIN_EN"/>
     </comp>
     <comp lib="0" loc="(2740,670)" name="Constant">
       <a name="facing" val="north"/>
@@ -13508,12 +13504,12 @@ e8 400 5*f 358 128 400 5*f 358
     </appear>
     <comp lib="0" loc="(1010,590)" name="NoConnect"/>
     <comp lib="0" loc="(300,420)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="BIN"/>
+      <a name="label" val="D"/>
       <a name="width" val="8"/>
     </comp>
     <comp lib="0" loc="(300,420)" name="Tunnel">
-      <a name="label" val="D"/>
+      <a name="facing" val="east"/>
+      <a name="label" val="BIN"/>
       <a name="width" val="8"/>
     </comp>
     <comp lib="0" loc="(310,310)" name="Pin">
@@ -13966,12 +13962,12 @@ e8 400 5*f 358 128 400 5*f 358
     </comp>
     <comp lib="0" loc="(1700,670)" name="NoConnect"/>
     <comp lib="0" loc="(200,610)" name="Tunnel">
-      <a name="label" val="D"/>
+      <a name="facing" val="east"/>
+      <a name="label" val="AIN"/>
       <a name="width" val="16"/>
     </comp>
     <comp lib="0" loc="(200,610)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="AIN"/>
+      <a name="label" val="D"/>
       <a name="width" val="16"/>
     </comp>
     <comp lib="0" loc="(210,650)" name="Pin">
@@ -18586,12 +18582,6 @@ d 29 9 29 29 2e 36 52
       <a name="label" val="Y1"/>
     </comp>
     <comp lib="0" loc="(1480,800)" name="Splitter">
-      <a name="appear" val="center"/>
-      <a name="facing" val="west"/>
-      <a name="fanout" val="7"/>
-      <a name="incoming" val="7"/>
-    </comp>
-    <comp lib="0" loc="(1480,800)" name="Splitter">
       <a name="appear" val="right"/>
       <a name="bit1" val="0"/>
       <a name="bit2" val="1"/>
@@ -18602,6 +18592,12 @@ d 29 9 29 29 2e 36 52
       <a name="fanout" val="3"/>
       <a name="incoming" val="7"/>
       <a name="spacing" val="3"/>
+    </comp>
+    <comp lib="0" loc="(1480,800)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="facing" val="west"/>
+      <a name="fanout" val="7"/>
+      <a name="incoming" val="7"/>
     </comp>
     <comp lib="0" loc="(1490,2020)" name="Splitter">
       <a name="appear" val="right"/>
