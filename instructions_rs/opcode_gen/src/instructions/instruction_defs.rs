@@ -791,14 +791,16 @@ pub fn pop_reg_instructions() -> Vec<Instruction> {
 
     let base_template = vec![
         [MEM.bout, SP.addr, Reg0Write, PC.cnt].into(), // write from [sp] into Reg0, pc cnt
-        [SP.inc, Reset].into(),                        // cnt after popping value
+        [SP.inc].into(),                               // cnt after popping value
+        [Reset].into(),                                // reset and sp inc conflict
     ];
 
     // have to write to A first to avoid addr bus contention
     let base_template_addr_reg = vec![
         [MEM.bout, SP.addr, A.write, PC.cnt].into(), // write from [sp] into A, pc cnt
         [A.bout, Reg0Write].into(),                  // cnt after popping value
-        [SP.inc, Reset].into(),                      // cnt after popping value
+        [SP.inc].into(),                             // cnt after popping value
+        [Reset].into(),                              // reset and sp inc conflict
     ];
 
     // excluded PC and SP (pop addr makes more sense in that context)
@@ -848,7 +850,8 @@ pub fn pop_addr_reg_instructions() -> Vec<Instruction> {
         [MEM.bout, SP.addr, MAR.lo.write, PC.cnt].into(), // MAR.lo = mem[SP]
         [SP.inc].into(),                                  // SP++
         [MEM.bout, SP.addr, MAR.hi.write].into(),         // MAR.hi = mem[SP]
-        [SP.inc, Reset].into(),                           // SP++, PC++
+        [SP.inc].into(),                                  // SP++
+        [Reset].into(),                                   // reset
     ];
 
     result.push(Instruction::new(
@@ -864,7 +867,8 @@ pub fn pop_addr_reg_instructions() -> Vec<Instruction> {
         [MEM.bout, SP.addr, MAR.hi.write].into(),         // MAR.hi = mem[SP]
         [MAR.lo.bout, SP.lo.write].into(),                // SP.lo = MAR.lo
         [MAR.hi.bout, SP.hi.write].into(),                // SP.hi = MAR.hi
-        [SP.inc, Reset].into(),                           // SP++, Reset
+        [SP.inc].into(),                                  // SP++
+        [Reset].into(),                                   // Reset
     ];
 
     result.push(
@@ -962,9 +966,7 @@ pub fn misc_instructions() -> Vec<Instruction> {
     let mut result = Vec::new();
 
     // sp dec
-    let sp_dec = vec![
-        [PC.cnt, SP.dec, Reset].into(), // decrement sp
-    ];
+    let sp_dec = vec![[PC.cnt, SP.dec].into(), [Reset].into()];
 
     result.push(Instruction::new(
         InstructionType::Dec(AddressRegister::Sp),
@@ -973,7 +975,7 @@ pub fn misc_instructions() -> Vec<Instruction> {
     ));
 
     // sp cnt
-    let sp_inc = vec![[PC.cnt, SP.inc, Reset].into()];
+    let sp_inc = vec![[PC.cnt, SP.inc].into(), [Reset].into()];
 
     result.push(Instruction::new(
         InstructionType::Inc(AddressRegister::Sp),
