@@ -591,8 +591,8 @@ impl CpuState {
     fn bout_value(&self) -> Option<u8> {
         // bout 0:
         // 0 - empty
-        // 1 - abus low
-        // 2 - abus high
+        // 1 - abus high
+        // 2 - abus low
         // 3 - mem read
         // 4 - mar cnt
         // 5 - z bout
@@ -610,12 +610,12 @@ impl CpuState {
         let bout_val = match self.get_opcode_output().get_bout() {
             0 => None, // unused
             1 => {
-                // lo
-                Some((self.addr_value().unwrap() & 0xff) as u8)
-            }
-            2 => {
                 // hi
                 Some(((self.addr_value().unwrap() & (0xff << 8)) >> 8) as u8)
+            }
+            2 => {
+                // lo
+                Some((self.addr_value().unwrap() & 0xff) as u8)
             }
             3 => self.mem_read(),
             4 => None, // MarCnt

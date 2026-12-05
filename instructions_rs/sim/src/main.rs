@@ -40,7 +40,8 @@ fn main() {
 
     video.write().unwrap().load_image(video_rom);
 
-    let asm_context = parse_file("src/main.asm");
+    // let asm_context = parse_file("src/main.asm");
+    let asm_context = parse_file("../assembler/src/program.asm");
 
     if let Ok(asm_context) = asm_context {
         println!("{}", asm_context.format_pretty().unwrap());

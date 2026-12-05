@@ -27,8 +27,8 @@ use crate::{
 
 // bout 0:
 // 0 - empty
-// 1 - abus low
-// 2 - abus high
+// 1 - abus high
+// 2 - abus low
 // 3 - mem read
 // 4 - mar cnt
 // 5 - z bout
@@ -66,8 +66,8 @@ use crate::{
 // 6 - x shift left
 // 7 - x shift right
 
-static ABUS_LOW: LazyLock<Output> = LazyLock::new(|| Output::from_bout(1));
-static ABUS_HIGH: LazyLock<Output> = LazyLock::new(|| Output::from_bout(2));
+static ABUS_LOW: LazyLock<Output> = LazyLock::new(|| Output::from_bout(2));
+static ABUS_HIGH: LazyLock<Output> = LazyLock::new(|| Output::from_bout(1));
 
 static SP_ADDR: LazyLock<Output> = LazyLock::new(|| Output::from_addr(1));
 static MAR_ADDR: LazyLock<Output> = LazyLock::new(|| Output::from_addr(2));
