@@ -1,6 +1,6 @@
 use assembler::{
     asm_output::{AsmOutput, BinaryOutput, LogisimOutput},
-    asm_to_rom_pinouts, parse_file,
+    asm_to_rom_image, parse_file,
 };
 use miette::Result;
 
@@ -36,7 +36,7 @@ fn main() -> Result<()> {
     println!("assembled!");
     println!("{}", asm.format_pretty().unwrap());
 
-    let rom_image = asm_to_rom_pinouts(asm.assembly());
+    let rom_image = asm_to_rom_image(asm.assembly());
 
     LogisimOutput::new("asm_logisim.img")?.generate_output(&rom_image)?;
     BinaryOutput::new("asm_bin.bin", rom_size)?.generate_output(&rom_image)?;

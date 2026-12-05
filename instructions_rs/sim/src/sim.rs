@@ -505,7 +505,7 @@ impl CpuState {
             opcode_latch0: Register::new("OPCODE_LATCH1"),
             opcode_latch1: Register::new("OPCODE_LATCH2"),
 
-            data_rom: Rom::new(1 << 15),
+            data_rom: Rom::new(1 << 17),
             data_ram: Ram::new(1 << 15),
 
             video: Arc::new(RwLock::new(VideoState::new(1 << 15))),
@@ -538,7 +538,9 @@ impl CpuState {
             data
         } else {
             // rom
-            let data = self.data_rom.read(masked_addr as u32);
+            let data = self
+                .data_rom
+                .read(assembler::asm_to_rom_addr(masked_addr as u32));
             println!("rom read: {data:x?} from {masked_addr:x}");
             data
         }
@@ -581,8 +583,8 @@ impl CpuState {
             // ram
             self.data_ram.read(masked_addr)
         } else {
-            // rom
-            self.data_rom.read(masked_addr as u32)
+            self.data_rom
+                .read(assembler::asm_to_rom_addr(masked_addr as u32))
         }
     }
 

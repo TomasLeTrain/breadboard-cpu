@@ -44,7 +44,9 @@ fn main() {
 
     if let Ok(asm_context) = asm_context {
         println!("{}", asm_context.format_pretty().unwrap());
-        state.load_program(asm_context.assembly().clone());
+        let asm_image = asm_context.assembly();
+        let rom_image = assembler::asm_to_rom_image(asm_image);
+        state.load_program(rom_image);
     } else {
         eprintln!("Error parsing file:");
         eprintln!("{:?}", asm_context.unwrap_err());
