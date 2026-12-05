@@ -69,7 +69,7 @@ impl AsmOutput for BinaryOutput {
             Err(miette!("generated asm larger than target file size"))?;
         }
 
-        self.file.write_all(&asm).into_diagnostic()?;
+        self.file.write_all(asm).into_diagnostic()?;
 
         let pad_len = self.file_size - asm.len();
 

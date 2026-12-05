@@ -1,12 +1,13 @@
 //! Implements how the output of the roms is represented and stored.
 
+use crate::{bit_transform, reverse_bit_transform};
 use std::error::Error;
 use std::fmt::{self, Display};
 
 #[derive(Clone, Copy, Debug)]
 pub struct Output {
-    // output only needs 16 bytes, can compactly represent all categories
-    // also has bonus of representing same as hardware so converting between is trivial
+    // output only needs 16 bytes, can compactly represent all categories in the following format:
+    // BOUT(4) | WRITE(4) | ADDR(2) | MISC(2) | FLAG_SELECT(3) | PC CNT (1)
     data: u16,
 }
 
@@ -63,7 +64,16 @@ impl Display for OutputCategory {
     }
 }
 
+impl Default for Output {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Output {
+    // pinouts[hardware pin] = representation pin
+    const PINOUTS: [u8; 16] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+
     const BOUT_BITS: u8 = 4;
     const WRITE_BITS: u8 = 4;
     const ADDR_BITS: u8 = 2;
@@ -283,11 +293,6 @@ impl Output {
         Ok(())
     }
 
-    /// Returns rom data that would output the desired actions
-    pub fn get_output_data(&self) -> u16 {
-        self.data
-    }
-
     pub fn get_printable_data(&self) -> Vec<(OutputCategory, u8)> {
         vec![
             (OutputCategory::Bout, self.get_bout()),
@@ -299,8 +304,66 @@ impl Output {
         ]
     }
 
+    /// Returns rom data that would output the desired actions
+    pub fn get_output_data(&self) -> u16 {
+        let mut res = 0;
+
+        res |= bit_transform(self.get_bout() as u32, 0, 3)
+            | bit_transform(self.get_bout() as u32, 1, 4)
+            | bit_transform(self.get_bout() as u32, 2, 5)
+            | bit_transform(self.get_bout() as u32, 3, 6);
+
+        res |= bit_transform(self.get_write() as u32, 0, 2)
+            | bit_transform(self.get_write() as u32, 1, 1)
+            | bit_transform(self.get_write() as u32, 2, 0)
+            | bit_transform(self.get_write() as u32, 3, 7);
+
+        res |= bit_transform(self.get_addr() as u32, 0, 8 + 3)
+            | bit_transform(self.get_addr() as u32, 1, 8 + 4);
+
+        res |= bit_transform(self.get_misc() as u32, 0, 8 + 7)
+            | bit_transform(self.get_misc() as u32, 1, 8 + 5);
+
+        res |= bit_transform(self.get_flag_select() as u32, 0, 8 + 2)
+            | bit_transform(self.get_misc() as u32, 1, 8 + 1)
+            | bit_transform(self.get_misc() as u32, 2, 8);
+
+        res |= bit_transform(self.get_pc_cnt() as u32, 0, 8 + 6);
+
+        res as u16
+    }
+
     pub fn from_output_data(data: u16) -> Self {
-        Self { data }
+        let bout = reverse_bit_transform(data as u32, 0, 3)
+            | reverse_bit_transform(data as u32, 1, 4)
+            | reverse_bit_transform(data as u32, 2, 5)
+            | reverse_bit_transform(data as u32, 3, 6);
+
+        let write = reverse_bit_transform(data as u32, 0, 2)
+            | reverse_bit_transform(data as u32, 1, 1)
+            | reverse_bit_transform(data as u32, 2, 0)
+            | reverse_bit_transform(data as u32, 3, 7);
+
+        let addr = reverse_bit_transform(data as u32, 0, 8 + 3)
+            | reverse_bit_transform(data as u32, 1, 8 + 4);
+
+        let misc = reverse_bit_transform(data as u32, 0, 8 + 7)
+            | reverse_bit_transform(data as u32, 1, 8 + 5);
+
+        let flag_select = reverse_bit_transform(data as u32, 0, 8 + 2)
+            | reverse_bit_transform(data as u32, 1, 8 + 1)
+            | reverse_bit_transform(data as u32, 2, 8);
+
+        let pc_cnt = reverse_bit_transform(data as u32, 0, 8 + 6) != 0;
+
+        let mut result = Self::new();
+        result.merge_bout(bout as u8).unwrap();
+        result.merge_write(write as u8).unwrap();
+        result.merge_addr(addr as u8).unwrap();
+        result.merge_misc(misc as u8).unwrap();
+        result.merge_flag_select(flag_select as u8).unwrap();
+        result.merge_pc_cnt(pc_cnt).unwrap();
+        result
     }
 }
 
