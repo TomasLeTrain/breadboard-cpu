@@ -1,6 +1,5 @@
 use crate::{bit_transform, reverse_bit_transform};
 
-// represents values of the address lines as they correspond the values in each register
 #[derive(Debug, Clone, Copy)]
 pub struct Opcode {
     pub step: u8,
@@ -11,11 +10,11 @@ pub struct Opcode {
 
 impl Opcode {
     /// byte representing the actual value that ends up stored in ir2
-    pub fn ir2_physical_value(&self) -> u8 {
-        (bit_transform(self.ir2 as u32, 0, 0)
-            | bit_transform(self.ir2 as u32, 1, 2)
-            | bit_transform(self.ir2 as u32, 2, 4)
-            | bit_transform(self.ir2 as u32, 3, 6)) as u8
+    pub fn ir2_physical_value(ir2: u8) -> u8 {
+        (bit_transform(ir2 as u32, 0, 0)
+            | bit_transform(ir2 as u32, 1, 2)
+            | bit_transform(ir2 as u32, 2, 4)
+            | bit_transform(ir2 as u32, 3, 6)) as u8
     }
 
     pub fn from_addr(addr: u32) -> Self {
@@ -95,10 +94,6 @@ pub struct InstructionOpcode {
 }
 
 impl InstructionOpcode {
-    pub fn new(ir: u8, ir2: Option<u8>) -> Self {
-        Self { ir, ir2 }
-    }
-
     /// number of bytes needed to represent opcode in memory
     pub fn byte_size(&self) -> usize {
         if self.ir2.is_some() { 2 } else { 1 }
@@ -106,7 +101,7 @@ impl InstructionOpcode {
 
     pub fn get_opcode_bytes(&self) -> Vec<u8> {
         if let Some(ir2) = self.ir2 {
-            vec![self.ir, ir2]
+            vec![self.ir, Opcode::ir2_physical_value(ir2)]
         } else {
             vec![self.ir]
         }

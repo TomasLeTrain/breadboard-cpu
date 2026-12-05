@@ -71,9 +71,6 @@ impl Default for Output {
 }
 
 impl Output {
-    // pinouts[hardware pin] = representation pin
-    const PINOUTS: [u8; 16] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
-
     const BOUT_BITS: u8 = 4;
     const WRITE_BITS: u8 = 4;
     const ADDR_BITS: u8 = 2;
