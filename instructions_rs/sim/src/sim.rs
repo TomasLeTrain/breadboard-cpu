@@ -663,7 +663,7 @@ impl CpuState {
         Opcode {
             step: self.step_counter.state().unwrap(),
             ir: self.ir.state().unwrap(),
-            ir2: self.ir2.state().unwrap(),
+            ir2: Opcode::ir2_from_physical_value(self.ir2.state().unwrap()),
             not_vram_active: false,
         }
         .to_addr()

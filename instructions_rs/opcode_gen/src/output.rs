@@ -322,8 +322,8 @@ impl Output {
             | bit_transform(self.get_misc() as u32, 1, 8 + 5);
 
         res |= bit_transform(self.get_flag_select() as u32, 0, 8 + 2)
-            | bit_transform(self.get_misc() as u32, 1, 8 + 1)
-            | bit_transform(self.get_misc() as u32, 2, 8);
+            | bit_transform(self.get_flag_select() as u32, 1, 8 + 1)
+            | bit_transform(self.get_flag_select() as u32, 2, 8);
 
         res |= bit_transform(self.get_pc_cnt() as u32, 0, 8 + 6);
 
