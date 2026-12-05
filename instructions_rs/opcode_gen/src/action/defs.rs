@@ -66,9 +66,6 @@ use crate::{
 // 6 - x shift left
 // 7 - x shift right
 
-
-
-
 static ABUS_LOW: LazyLock<Output> = LazyLock::new(|| Output::from_bout(1));
 static ABUS_HIGH: LazyLock<Output> = LazyLock::new(|| Output::from_bout(2));
 

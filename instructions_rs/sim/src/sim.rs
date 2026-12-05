@@ -12,7 +12,10 @@ use std::{
 };
 
 use opcode_gen::{
-    diagnostic_from_addr, get_instruction_set, instructions::IstrSet, opcode::Opcode,
+    action::{self, Action},
+    diagnostic_from_addr, get_instruction_set,
+    instructions::IstrSet,
+    opcode::Opcode,
     output::Output,
 };
 
@@ -584,34 +587,53 @@ impl CpuState {
     }
 
     fn bout_value(&self) -> Option<u8> {
+        // bout 0:
+        // 0 - empty
+        // 1 - abus low
+        // 2 - abus high
+        // 3 - mem read
+        // 4 - mar cnt
+        // 5 - z bout
+        // 6 - x bout
+        // 7 - y bout
+        // bout 1:
+        // 8 - unused
+        // 9 - unused
+        // 10 - a bout
+        // 11 - keyb bout
+        // 12 - b bout
+        // 13 - f bout
+        // 14 - flag bout
+        // 15 - halt
         let bout_val = match self.get_opcode_output().get_bout() {
             0 => None, // unused
-            1 => self.mem_read(),
-            2 => {
+            1 => {
                 // lo
                 Some((self.addr_value().unwrap() & 0xff) as u8)
             }
-            3 => {
+            2 => {
                 // hi
                 Some(((self.addr_value().unwrap() & (0xff << 8)) >> 8) as u8)
             }
+            3 => self.mem_read(),
             4 => None, // MarCnt
-            5 => None, // Halt
-            6 => None, // SpInc
-            7 => None, // SpDec
-            8 => self.a.bout(),
-            9 => self.b.bout(),
-            10 => self.keyboard.bout(),
-            11 => self.alu.bout(),
-            12 => self.flags.bout(),
-            13 => self.x.bout(),
-            14 => self.y.bout(),
-            15 => self.z.bout(),
+            5 => self.z.bout(),
+            6 => self.x.bout(),
+            7 => self.y.bout(),
+            8 => None, // unused
+            9 => None, // unused
+            10 => self.a.bout(),
+            11 => self.keyboard.bout(),
+            12 => self.b.bout(),
+            13 => self.alu.bout(),
+            14 => self.flags.bout(),
+            15 => None, // Halt
             _ => unreachable!(),
         };
 
-        if self.get_opcode_output().get_misc() == 3
-            && self.get_opcode_output().get_flag_select() == 5
+        if self.get_opcode_output().get_misc() == Action::VramRead.to_output().get_misc()
+            && self.get_opcode_output().get_flag_select()
+                == Action::VramRead.to_output().get_flag_select()
         {
             // nothing should be on the bus at this point
             assert_eq!(bout_val, None);
@@ -623,11 +645,16 @@ impl CpuState {
     }
 
     fn addr_value(&self) -> Option<u16> {
+        // aout:
+        // 0 - empty
+        // 1 - sp aout
+        // 2 - mar aout
+        // 3 - pc aout
         match self.get_opcode_output().get_addr() {
             0 => None,
-            1 => self.pc.aout(),
+            1 => self.sp.aout(),
             2 => self.mar.aout(),
-            3 => self.sp.aout(),
+            3 => self.pc.aout(),
             _ => unreachable!(),
         }
     }
@@ -669,31 +696,50 @@ impl CpuState {
         // at this point the bus and addr should be already updated from the last half clock phase
         let control_actions = self.get_opcode_output();
 
+        // write 0:
+        // 0 - empty
+        // 1 - load mar high
+        // 2 - load mar low
+        // 3 - load sp high
+        // 4 - load sp low
+        // 5 - mem write
+        // 6 - z write
+        // 7 - ir write
+        //
+        // write 1:
+        // 8 - a write
+        // 9 - b write
+        // 10 - flag write bus
+        // 11 - pc load low
+        // 12 - pc load high
+        // 13 - x write
+        // 14 - y write
+        // 15 - ir2 write
         match control_actions.get_write() {
             0 => (),
-            1 => self.ir2.load(self.bus_val.unwrap()),
-            2 => self.sp.load_high(self.bus_val.unwrap()),
-            3 => self.sp.load_low(self.bus_val.unwrap()),
-            4 => self.mar.load_high(self.bus_val.unwrap()),
-            5 => self.mar.load_low(self.bus_val.unwrap()),
-            6 => self.mem_write(),
-            7 => self.z.load(self.bus_val.unwrap()),
+            1 => self.mar.load_high(self.bus_val.unwrap()),
+            2 => self.mar.load_low(self.bus_val.unwrap()),
+            3 => self.sp.load_high(self.bus_val.unwrap()),
+            4 => self.sp.load_low(self.bus_val.unwrap()),
+            5 => self.mem_write(),
+            6 => self.z.load(self.bus_val.unwrap()),
+            7 => self.ir.load(self.bus_val.unwrap()),
             8 => self.a.load(self.bus_val.unwrap()),
             9 => self.b.load(self.bus_val.unwrap()),
-            10 => {
-                if self.pc_jump_enabled() {
-                    self.pc.load_high(self.bus_val.unwrap())
-                }
-            }
+            10 => self.flags.load(self.bus_val.unwrap()),
             11 => {
                 if self.pc_jump_enabled() {
                     self.pc.load_low(self.bus_val.unwrap())
                 }
             }
-            12 => self.flags.load(self.bus_val.unwrap()),
+            12 => {
+                if self.pc_jump_enabled() {
+                    self.pc.load_high(self.bus_val.unwrap())
+                }
+            }
             13 => self.x.load(self.bus_val.unwrap()),
             14 => self.y.load(self.bus_val.unwrap()),
-            15 => self.ir.load(self.bus_val.unwrap()),
+            15 => self.ir2.load(self.bus_val.unwrap()),
             _ => unreachable!(),
         };
 
@@ -701,15 +747,34 @@ impl CpuState {
 
         // other mux enabled
         if other == 3 {
+            // flag select actions:
+            // 0 - vram write
+            // 1 - vram read
+            // 2 - sp dec
+            // 3 - sp inc
+            // 4 - y shift right
+            // 5 - y shift left
+            // 6 - x shift left
+            // 7 - x shift right
+
             match control_actions.get_flag_select() {
-                0 => self.x.shift_left(),
-                1 => self.x.shift_right(),
-                2 => self.y.shift_left(),
-                3 => self.y.shift_right(),
-                4 => self.vram_write(),
+                0 => self.vram_write(),
+                1 => (),
+                2 => self.sp.decrement(),
+                3 => self.sp.increment(),
+                4 => self.y.shift_right(),
+                5 => self.y.shift_left(),
+                6 => self.x.shift_left(),
+                7 => self.x.shift_right(),
                 _ => unreachable!(),
             }
         } else {
+            // other:
+            // 0 - empty
+            // 1 - flag reg write
+            // 2 - reset micro
+            // 3 - flag select actions enable
+            //
             match other {
                 0 => (),
                 1 => self.flags.load(self.alu.get_flags().unwrap()), //FlagWriteAlu
@@ -718,13 +783,12 @@ impl CpuState {
             };
         }
 
+        // NOTE: update on bout pinout  changes
         match self.get_opcode_output().get_bout() {
             0..=3 => (),
             4 => self.mar.increment(), // MarCnt
-            5 => self.halt = true,     // Halt
-            6 => self.sp.increment(),  // SpInc
-            7 => self.sp.decrement(),  // SpDec
-            8..=15 => (),
+            5..=14 => (),
+            15 => self.halt = true, // Halt
             _ => unreachable!(),
         };
     }
