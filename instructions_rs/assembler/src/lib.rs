@@ -195,3 +195,65 @@ fn parse_source(source_str: &str, mut source: MultiFileSource) -> Result<AsmGenC
 
     Ok(asm_context)
 }
+
+pub fn asm_to_rom_addr(asm_addr: u32) -> u32 {
+    opcode_gen::bit_transform(asm_addr, 0, 0)
+        | opcode_gen::bit_transform(asm_addr, 1, 14)
+        | opcode_gen::bit_transform(asm_addr, 2, 13)
+        | opcode_gen::bit_transform(asm_addr, 3, 12)
+        | opcode_gen::bit_transform(asm_addr, 4, 11)
+        | opcode_gen::bit_transform(asm_addr, 5, 10)
+        | opcode_gen::bit_transform(asm_addr, 6, 9)
+        | opcode_gen::bit_transform(asm_addr, 7, 8)
+        | opcode_gen::bit_transform(asm_addr, 8, 7)
+        | opcode_gen::bit_transform(asm_addr, 9, 6)
+        | opcode_gen::bit_transform(asm_addr, 10, 5)
+        | opcode_gen::bit_transform(asm_addr, 11, 4)
+        | opcode_gen::bit_transform(asm_addr, 12, 3)
+        | opcode_gen::bit_transform(asm_addr, 13, 2)
+        | opcode_gen::bit_transform(asm_addr, 14, 1)
+}
+
+pub fn rom_to_asm_addr(rom_addr: u32) -> u32 {
+    opcode_gen::reverse_bit_transform(rom_addr, 0, 0)
+        | opcode_gen::reverse_bit_transform(rom_addr, 1, 14)
+        | opcode_gen::reverse_bit_transform(rom_addr, 2, 13)
+        | opcode_gen::reverse_bit_transform(rom_addr, 3, 12)
+        | opcode_gen::reverse_bit_transform(rom_addr, 4, 11)
+        | opcode_gen::reverse_bit_transform(rom_addr, 5, 10)
+        | opcode_gen::reverse_bit_transform(rom_addr, 6, 9)
+        | opcode_gen::reverse_bit_transform(rom_addr, 7, 8)
+        | opcode_gen::reverse_bit_transform(rom_addr, 8, 7)
+        | opcode_gen::reverse_bit_transform(rom_addr, 9, 6)
+        | opcode_gen::reverse_bit_transform(rom_addr, 10, 5)
+        | opcode_gen::reverse_bit_transform(rom_addr, 11, 4)
+        | opcode_gen::reverse_bit_transform(rom_addr, 12, 3)
+        | opcode_gen::reverse_bit_transform(rom_addr, 13, 2)
+        | opcode_gen::reverse_bit_transform(rom_addr, 14, 1)
+}
+
+// converts assembly contents into new container with the rom hardware pinouts
+pub fn asm_to_rom_pinouts(asm: &[u8]) -> Vec<u8> {
+    let rom_size: u32 = 1 << 17;
+    let mut res = vec![0; rom_size as usize];
+
+    for i in 1..rom_size {
+        let asm_addr = rom_to_asm_addr(i);
+        res[i as usize] = asm[asm_addr as usize];
+    }
+
+    res
+}
+
+// converts an image with the rom hardware pinouts into the normal asm
+pub fn rom_to_asm_pinouts(rom_image: &[u8]) -> Vec<u8> {
+    let rom_size: u32 = 1 << 17;
+    let mut res = vec![0; rom_size as usize];
+
+    for i in 1..rom_size {
+        let rom_addr = asm_to_rom_addr(i);
+        res[i as usize] = rom_image[rom_addr as usize];
+    }
+
+    res
+}

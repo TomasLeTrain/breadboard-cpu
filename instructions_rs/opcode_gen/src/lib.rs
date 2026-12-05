@@ -105,10 +105,10 @@ pub fn get_instruction_list() -> Vec<Instruction> {
 // Some bit helper functions
 
 // returns a 1 in a y_bit position if x[x_bit] is on
-fn bit_transform(x: u32, x_bit: u32, y_bit: u32) -> u32 {
+pub fn bit_transform(x: u32, x_bit: u32, y_bit: u32) -> u32 {
     if x & (1 << x_bit) == 0 { 0 } else { 1 << y_bit }
 }
 
-fn reverse_bit_transform(x: u32, x_bit: u32, y_bit: u32) -> u32 {
+pub fn reverse_bit_transform(x: u32, x_bit: u32, y_bit: u32) -> u32 {
     bit_transform(x, y_bit, x_bit)
 }
