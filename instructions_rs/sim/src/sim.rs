@@ -468,6 +468,9 @@ pub struct CpuState {
 
     pub keyboard: KeyboardRegister,
 
+    // disables the first count of step
+    pub startup_micro_en: bool,
+
     pub clk: bool,
 
     pub halt: bool,
@@ -513,7 +516,8 @@ impl CpuState {
             alu: Alu::new(),
             keyboard: KeyboardRegister::new(),
 
-            clk: true,
+            startup_micro_en: false,
+            clk: false,
 
             halt: false,
 
@@ -693,7 +697,9 @@ impl CpuState {
     fn perform_mutable_actions(&mut self) {
         // increase step
         // NOTE: must be at the top, since it might get reset later
-        self.step_counter.increment();
+        if self.startup_micro_en {
+            self.step_counter.increment();
+        }
 
         // at this point the bus and addr should be already updated from the last half clock phase
         let control_actions = self.get_opcode_output();
@@ -805,6 +811,11 @@ impl CpuState {
             return;
         }
 
+        // startup_micro_en gets set on first clk from high to low
+        if !self.startup_micro_en && self.clk {
+            self.startup_micro_en = true;
+        }
+
         self.clk = !self.clk;
 
         if self.clk {
@@ -874,7 +885,8 @@ impl CpuState {
         self.opcode_latch0.reset();
         self.opcode_latch1.reset();
 
-        self.clk = true;
+        self.startup_micro_en = false;
+        self.clk = false;
 
         self.bus_val = None;
         self.addr_val = None;
