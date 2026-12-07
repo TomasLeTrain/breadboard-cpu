@@ -1496,11 +1496,11 @@
     </comp>
     <comp lib="0" loc="(5910,3060)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="nX_WRITE"/>
+      <a name="label" val="nY_WRITE"/>
     </comp>
     <comp lib="0" loc="(5910,3250)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="nY_WRITE"/>
+      <a name="label" val="nX_WRITE"/>
     </comp>
     <comp lib="0" loc="(5930,2380)" name="Tunnel">
       <a name="facing" val="east"/>
@@ -3007,11 +3007,11 @@
       <a name="width" val="4"/>
     </comp>
     <comp lib="0" loc="(7160,360)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="SUB_SBC"/>
+      <a name="label" val="REV_CARRY"/>
     </comp>
     <comp lib="0" loc="(7160,360)" name="Tunnel">
-      <a name="label" val="REV_CARRY"/>
+      <a name="facing" val="east"/>
+      <a name="label" val="SUB_SBC"/>
     </comp>
     <comp lib="0" loc="(7160,550)" name="Tunnel">
       <a name="facing" val="north"/>
@@ -25964,6 +25964,514 @@ aa 92 aa 92 8a b2 8a b2
     <wire from="(910,730)" to="(940,730)"/>
     <wire from="(990,730)" to="(1140,730)"/>
   </circuit>
+  <circuit name="T74HC191">
+    <a name="appearance" val="custom"/>
+    <a name="circuit" val="T74HC191"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="clabelfont" val="SansSerif bold 5"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <appear>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="118" y="87">CLKEN</text>
+      <text dominant-baseline="central" fill="#000473" font-family="SansSerif" font-size="13" font-style="italic" font-weight="bold" text-anchor="middle" x="128" y="71">74HC191</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="194" y="93"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="80" y="55">A</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="5" font-weight="bold" text-anchor="middle" x="136" y="52">MAX</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="199" y="55">D</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="94" y="93"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="174" y="40"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="160" y="87">Qc</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="54" y="93"/>
+      <path d="M50,63 Q58,62 58,70" fill="none" stroke="#000000"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="60" y="55">Vcc</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="54" y="40"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="140" y="87">D/U</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="200" y="86">Gnd</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="154" y="93"/>
+      <path d="M58,70 Q58,77 50,76" fill="none" stroke="#000000"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="179" y="55">C</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="74" y="93"/>
+      <polyline fill="none" points="110,82 128,82" stroke="#000000"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="99" y="55">CLK</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="134" y="40"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="159" y="55">LOAD</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="100" y="87">Qa</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="114" y="40"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="74" y="40"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="119" y="55">RCO</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="180" y="87">Qd</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="154" y="40"/>
+      <rect fill="none" height="46" rx="4" ry="4" stroke="#000000" width="160" x="50" y="47"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="194" y="40"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="80" y="87">Qb</text>
+      <polyline fill="none" points="143,82 146,82" stroke="#000000"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="94" y="40"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="114" y="93"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="60" y="87">B</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="174" y="93"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="134" y="93"/>
+      <polyline fill="none" points="113,51 126,51" stroke="#000000"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="5" font-weight="bold" text-anchor="middle" x="142" y="59">MIN</text>
+      <polyline fill="none" points="132,57 148,52" stroke="#000000"/>
+      <circ-anchor facing="east" x="50" y="40"/>
+      <circ-port dir="in" pin="350,270" x="80" y="40"/>
+      <circ-port dir="in" pin="350,290" x="60" y="100"/>
+      <circ-port dir="in" pin="350,310" x="180" y="40"/>
+      <circ-port dir="in" pin="350,330" x="200" y="40"/>
+      <circ-port dir="in" pin="350,370" x="120" y="100"/>
+      <circ-port dir="in" pin="350,400" x="140" y="100"/>
+      <circ-port dir="in" pin="350,430" x="100" y="40"/>
+      <circ-port dir="in" pin="350,460" x="160" y="40"/>
+      <circ-port dir="out" pin="550,260" x="100" y="100"/>
+      <circ-port dir="out" pin="550,280" x="80" y="100"/>
+      <circ-port dir="out" pin="550,300" x="160" y="100"/>
+      <circ-port dir="out" pin="550,320" x="180" y="100"/>
+      <circ-port dir="out" pin="550,370" x="140" y="40"/>
+      <circ-port dir="out" pin="550,430" x="120" y="40"/>
+    </appear>
+    <comp lib="0" loc="(350,270)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="A"/>
+    </comp>
+    <comp lib="0" loc="(350,290)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="B"/>
+    </comp>
+    <comp lib="0" loc="(350,310)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="C"/>
+    </comp>
+    <comp lib="0" loc="(350,330)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="D"/>
+    </comp>
+    <comp lib="0" loc="(350,370)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="nCLKEN"/>
+    </comp>
+    <comp lib="0" loc="(350,370)" name="Tunnel">
+      <a name="label" val="nCLKEN"/>
+    </comp>
+    <comp lib="0" loc="(350,400)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="D_nU"/>
+    </comp>
+    <comp lib="0" loc="(350,400)" name="Tunnel">
+      <a name="label" val="D_nU"/>
+    </comp>
+    <comp lib="0" loc="(350,430)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="CLK"/>
+    </comp>
+    <comp lib="0" loc="(350,430)" name="Tunnel">
+      <a name="label" val="CLK"/>
+    </comp>
+    <comp lib="0" loc="(350,460)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="nLOAD"/>
+    </comp>
+    <comp lib="0" loc="(350,460)" name="Tunnel">
+      <a name="label" val="nLOAD"/>
+    </comp>
+    <comp lib="0" loc="(370,340)" name="Splitter">
+      <a name="appear" val="right"/>
+      <a name="facing" val="west"/>
+      <a name="fanout" val="4"/>
+      <a name="incoming" val="4"/>
+      <a name="spacing" val="2"/>
+    </comp>
+    <comp lib="0" loc="(370,340)" name="Tunnel">
+      <a name="label" val="D"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(390,530)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="nLOAD"/>
+    </comp>
+    <comp lib="0" loc="(390,570)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="nCLKEN"/>
+    </comp>
+    <comp lib="0" loc="(410,620)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLK"/>
+    </comp>
+    <comp lib="0" loc="(410,750)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLK"/>
+    </comp>
+    <comp lib="0" loc="(420,670)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="MAX_MIN"/>
+    </comp>
+    <comp lib="0" loc="(420,710)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="nCLKEN"/>
+    </comp>
+    <comp lib="0" loc="(430,540)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="D"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(450,500)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="D_nU"/>
+    </comp>
+    <comp lib="0" loc="(500,560)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x0"/>
+    </comp>
+    <comp lib="0" loc="(530,330)" name="Splitter">
+      <a name="fanout" val="4"/>
+      <a name="incoming" val="4"/>
+      <a name="spacing" val="2"/>
+    </comp>
+    <comp lib="0" loc="(530,330)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="Q"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(550,260)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Qa"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(550,280)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Qb"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(550,300)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Qc"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(550,320)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Qd"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(550,370)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="MAX_MIN"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(550,370)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="MAX_MIN"/>
+    </comp>
+    <comp lib="0" loc="(550,430)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="nRCO"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(550,430)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="nRCO"/>
+    </comp>
+    <comp lib="0" loc="(580,540)" name="Tunnel">
+      <a name="label" val="Q"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(580,570)" name="Tunnel">
+      <a name="label" val="MAX_MIN"/>
+    </comp>
+    <comp lib="0" loc="(620,710)" name="Tunnel">
+      <a name="label" val="nRCO"/>
+    </comp>
+    <comp lib="1" loc="(420,570)" name="NOT Gate"/>
+    <comp lib="1" loc="(450,710)" name="NOT Gate"/>
+    <comp lib="1" loc="(450,750)" name="NOT Gate"/>
+    <comp lib="1" loc="(480,500)" name="NOT Gate"/>
+    <comp lib="1" loc="(480,530)" name="NOT Gate"/>
+    <comp lib="1" loc="(580,710)" name="NAND Gate">
+      <a name="inputs" val="3"/>
+    </comp>
+    <comp lib="5" loc="(510,540)" name="Counter">
+      <a name="appearance" val="classic"/>
+      <a name="max" val="0xf"/>
+      <a name="width" val="4"/>
+    </comp>
+    <wire from="(390,530)" to="(450,530)"/>
+    <wire from="(410,620)" to="(490,620)"/>
+    <wire from="(410,750)" to="(420,750)"/>
+    <wire from="(420,570)" to="(440,570)"/>
+    <wire from="(420,670)" to="(460,670)"/>
+    <wire from="(430,540)" to="(480,540)"/>
+    <wire from="(440,550)" to="(440,570)"/>
+    <wire from="(440,550)" to="(480,550)"/>
+    <wire from="(450,710)" to="(520,710)"/>
+    <wire from="(450,750)" to="(470,750)"/>
+    <wire from="(460,670)" to="(460,690)"/>
+    <wire from="(460,690)" to="(520,690)"/>
+    <wire from="(470,730)" to="(470,750)"/>
+    <wire from="(470,730)" to="(520,730)"/>
+    <wire from="(480,500)" to="(490,500)"/>
+    <wire from="(490,500)" to="(490,520)"/>
+    <wire from="(490,560)" to="(490,620)"/>
+    <wire from="(510,540)" to="(580,540)"/>
+    <wire from="(510,550)" to="(560,550)"/>
+    <wire from="(560,550)" to="(560,570)"/>
+    <wire from="(560,570)" to="(580,570)"/>
+    <wire from="(580,710)" to="(620,710)"/>
+  </circuit>
+  <circuit name="T74HC574">
+    <a name="appearance" val="custom"/>
+    <a name="circuit" val="T74HC574"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <appear>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="134" y="40"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="74" y="40"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="218" y="86">Gnd</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="120" y="54">Q3</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="114" y="40"/>
+      <path d="M38,70 Q38,77 30,76" fill="none" stroke="#000000"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="41" y="86">OE</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="139" y="54">Q4</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="74" y="93"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="40" y="55">Vcc</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="114" y="93"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="94" y="40"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="34" y="93"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="134" y="93"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="60" y="54">Q0</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="80" y="54">Q1</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="54" y="40"/>
+      <path d="M30,63 Q38,62 38,70" fill="none" stroke="#000000"/>
+      <polyline fill="none" points="36,82 47,82" stroke="#000000"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="217" y="54">CLK</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="179" y="54">Q6</text>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="154" y="93"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="174" y="93"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="174" y="40"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="54" y="93"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="94" y="93"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="199" y="54">Q7</text>
+      <text dominant-baseline="central" fill="#000473" font-family="SansSerif" font-size="13" font-style="italic" font-weight="bold" text-anchor="middle" x="130" y="69">74HC574</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="160" y="54">Q5</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="100" y="54">Q2</text>
+      <rect fill="none" height="46" rx="4" ry="4" stroke="#000000" width="201" x="30" y="47"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="154" y="40"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="34" y="40"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="214" y="93"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="194" y="93"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="214" y="40"/>
+      <rect fill="none" height="7" stroke="#000000" width="12" x="194" y="40"/>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="139" y="86">D4</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="80" y="86">D1</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="120" y="86">D3</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="179" y="86">D6</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="100" y="86">D2</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="160" y="86">D5</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="199" y="86">D7</text>
+      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="60" y="86">D0</text>
+      <circ-anchor facing="east" x="30" y="40"/>
+      <circ-port dir="in" pin="420,490" x="60" y="100"/>
+      <circ-port dir="in" pin="420,510" x="80" y="100"/>
+      <circ-port dir="in" pin="420,530" x="100" y="100"/>
+      <circ-port dir="in" pin="420,550" x="120" y="100"/>
+      <circ-port dir="in" pin="420,570" x="140" y="100"/>
+      <circ-port dir="in" pin="420,590" x="160" y="100"/>
+      <circ-port dir="in" pin="420,610" x="180" y="100"/>
+      <circ-port dir="in" pin="420,630" x="200" y="100"/>
+      <circ-port dir="in" pin="420,720" x="40" y="100"/>
+      <circ-port dir="in" pin="420,750" x="220" y="40"/>
+      <circ-port dir="out" pin="850,490" x="60" y="40"/>
+      <circ-port dir="out" pin="850,510" x="80" y="40"/>
+      <circ-port dir="out" pin="850,530" x="100" y="40"/>
+      <circ-port dir="out" pin="850,550" x="120" y="40"/>
+      <circ-port dir="out" pin="850,570" x="140" y="40"/>
+      <circ-port dir="out" pin="850,590" x="160" y="40"/>
+      <circ-port dir="out" pin="850,610" x="180" y="40"/>
+      <circ-port dir="out" pin="850,630" x="200" y="40"/>
+    </appear>
+    <comp lib="0" loc="(420,490)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="D0"/>
+    </comp>
+    <comp lib="0" loc="(420,510)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="D1"/>
+    </comp>
+    <comp lib="0" loc="(420,530)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="D2"/>
+    </comp>
+    <comp lib="0" loc="(420,550)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="D3"/>
+    </comp>
+    <comp lib="0" loc="(420,570)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="D4"/>
+    </comp>
+    <comp lib="0" loc="(420,590)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="D5"/>
+    </comp>
+    <comp lib="0" loc="(420,610)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="D6"/>
+    </comp>
+    <comp lib="0" loc="(420,630)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="D7"/>
+    </comp>
+    <comp lib="0" loc="(420,720)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="initial" val="0x1"/>
+      <a name="label" val="nOE"/>
+    </comp>
+    <comp lib="0" loc="(420,720)" name="Tunnel">
+      <a name="label" val="nOE"/>
+    </comp>
+    <comp lib="0" loc="(420,750)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="CLK"/>
+    </comp>
+    <comp lib="0" loc="(420,750)" name="Tunnel">
+      <a name="label" val="CLK"/>
+    </comp>
+    <comp lib="0" loc="(440,640)" name="Splitter">
+      <a name="appear" val="right"/>
+      <a name="facing" val="west"/>
+      <a name="fanout" val="8"/>
+      <a name="incoming" val="8"/>
+      <a name="spacing" val="2"/>
+    </comp>
+    <comp lib="0" loc="(440,640)" name="Tunnel">
+      <a name="label" val="D"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(670,1000)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="CLK"/>
+    </comp>
+    <comp lib="0" loc="(700,940)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="D"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(740,960)" name="Constant"/>
+    <comp lib="0" loc="(750,870)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="nOE"/>
+    </comp>
+    <comp lib="0" loc="(770,1000)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x0"/>
+    </comp>
+    <comp lib="0" loc="(830,640)" name="Splitter">
+      <a name="fanout" val="8"/>
+      <a name="incoming" val="8"/>
+      <a name="spacing" val="2"/>
+    </comp>
+    <comp lib="0" loc="(830,640)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="Q"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(850,490)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="O0"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(850,510)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="O1"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(850,530)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="O2"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(850,550)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="O3"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(850,570)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="O4"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(850,590)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="O5"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(850,610)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="O6"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(850,630)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="O7"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(910,940)" name="Tunnel">
+      <a name="label" val="Q"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(990,710)" name="Splitter">
+      <a name="bit1" val="0"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="0"/>
+      <a name="bit4" val="1"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="1"/>
+      <a name="bit7" val="1"/>
+      <a name="incoming" val="8"/>
+    </comp>
+    <comp lib="0" loc="(990,710)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="D"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="1" loc="(810,870)" name="NOT Gate"/>
+    <comp lib="1" loc="(860,940)" name="Controlled Buffer">
+      <a name="control" val="left"/>
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="5" loc="(740,910)" name="Register">
+      <a name="appearance" val="logisim_evolution"/>
+    </comp>
+    <comp lib="6" loc="(1080,650)" name="Hex Digit Display">
+      <a name="label" val="L1"/>
+    </comp>
+    <comp lib="6" loc="(1120,650)" name="Hex Digit Display">
+      <a name="label" val="L0"/>
+    </comp>
+    <wire from="(1010,690)" to="(1120,690)"/>
+    <wire from="(1010,700)" to="(1080,700)"/>
+    <wire from="(1080,650)" to="(1080,700)"/>
+    <wire from="(1120,650)" to="(1120,690)"/>
+    <wire from="(670,1000)" to="(680,1000)"/>
+    <wire from="(680,980)" to="(680,1000)"/>
+    <wire from="(680,980)" to="(740,980)"/>
+    <wire from="(700,940)" to="(740,940)"/>
+    <wire from="(750,870)" to="(780,870)"/>
+    <wire from="(800,940)" to="(840,940)"/>
+    <wire from="(810,870)" to="(850,870)"/>
+    <wire from="(850,870)" to="(850,930)"/>
+    <wire from="(860,940)" to="(910,940)"/>
+  </circuit>
   <circuit name="SST39SF010A">
     <a name="appearance" val="custom"/>
     <a name="circuit" val="SST39SF010A"/>
@@ -32764,8 +33272,260 @@ a8 a8 60 18 a8 a8 60 18
       <a name="addrWidth" val="17"/>
       <a name="appearance" val="logisim_evolution"/>
       <a name="contents">addr/data: 17 8
-b3 a 32766*0 b3 a 32766*0 b3 a
-32766*0 b3 a
+d9 ff 126*0 2b bf 126*0 80 44
+254*0 bf 48 126*0 de 2d 126*0 ff
+95 254*0 de 5e 126*0 ce 5e 126*0
+80 45 254*0 ce 7d 254*0 49 80
+254*0 d2 ce 126*0 7d 80 126*0 80
+40 254*0 bf 48 126*0 48 ff 126*0
+ce 7d 254*0 b3 a 126*0 80 80
+126*0 bf 48 254*0 cd 255*0 8f ce
+254*0 cd 127*0 de 2c 126*0 80 42
+254*0 bf 48 126*0 de 2e 126*0 ce
+7d 254*0 de 5e 126*0 ce 7d 126*0
+c4 48 254*0 ce 7d 254*0 61 14
+254*0 b3 127*0 5e de 126*0 80 47
+254*0 bf 48 126*0 10 8c 126*0 4b
+61 254*0 80 49 126*0 de 2e 126*0
+bf cc 254*0 80 46 254*0 48 80
+255*0 28 126*0 bf 48 126*0 80 43
+254*0 bf 48 126*0 86 31 126*0 ce
+7d 254*0 de 5e 126*0 5e de 126*0
+80 44 254*0 ce 7d 254*0 14 49
+254*0 1 7d 126*0 ce 5e 126*0 1
+f 254*0 bf 48 126*0 2c 1c 126*0
+b5 255*0 48 b3 126*0 84 21 126*0
+bf 48 254*0 80 47 254*0 f0 de
+255*0 13 126*0 1d 10 126*0 80 41
+254*0 bf 48 126*0 83 31 126*0 ce
+7d 254*0 de 5e 126*0 de ce 126*0
+bf 48 254*0 ce 7d 254*0 3a 18
+254*0 de 5e 126*0 de ce 126*0 80
+46 254*0 bf 95 254*0 80 4a 254*0
+60 48 126*0 81 31 126*0 ff cc
+254*0 80 45 254*0 de 2b 254*0 e0
+b3 126*0 de 2b 126*0 bf 48 254*0
+80 42 126*0 4b 80 126*0 1 f
+254*0 de 5e 126*0 de ce 126*0 ce
+7d 254*0 80 43 254*0 49 61 254*0
+ff b3 126*0 80 de 126*0 bf 95
+254*0 80 46 126*0 f0 de 126*0 80
+48 254*0 7d 80 126*0 4b 80 126*0
+80 49 254*0 96 48 254*0 7d ff
+254*0 e 95 126*0 1c 41 126*0 bf
+48 254*0 80 40 126*0 4a 80 126*0
+80 4a 254*0 de 5e 126*0 ff f0
+126*0 80 4b 254*0 80 41 254*0 d8
+255*0 de 5e 126*0 ce 5e 126*0 ce
+7d 254*0 80 44 254*0 14 49 254*0
+cd 127*0 4a 80 126*0 ff cc 254*0
+bf 48 254*0 40 bf 254*0 5 127*0
+ff f0 126*0 bf 48 254*0 80 41
+126*0 40 c1 126*0 80 4b 254*0 de
+5e 126*0 ce 5e 126*0 cd 255*0 80
+42 254*0 80 48 254*0 80 40 126*0
+de ce 126*0 ce 7d 254*0 80 45
+126*0 41 1d 126*0 49 80 255*0 7d
+126*0 40 c1 126*0 80 48 254*0 bf
+48 254*0 ce 5e 254*0 d0 d1 126*0
+8c ce 126*0 bf 48 254*0 80 47
+126*0 40 c1 126*0 80 49 254*0 de
+5e 126*0 5e 4a 126*0 80 4a 254*0
+80 40 254*0 11 255*0 de 5e 126*0
+5e de 126*0 ce 7d 254*0 1 f
+254*0 61 14 254*0 80 43 126*0 40
+c1 126*0 ff cc 254*0 bf 48 254*0
+bf de 254*0 d9 ff 126*0 2b bf
+126*0 80 44 254*0 bf 48 126*0 de
+2d 126*0 ff 95 254*0 de 5e 126*0
+ce 5e 126*0 80 45 254*0 ce 7d
+254*0 49 80 254*0 d2 ce 126*0 7d
+80 126*0 80 40 254*0 bf 48 126*0
+48 ff 126*0 ce 7d 254*0 b3 a
+126*0 80 80 126*0 bf 48 254*0 cd
+255*0 8f ce 254*0 cd 127*0 de 2c
+126*0 80 42 254*0 bf 48 126*0 de
+2e 126*0 ce 7d 254*0 de 5e 126*0
+ce 7d 126*0 c4 48 254*0 ce 7d
+254*0 61 14 254*0 b3 127*0 5e de
+126*0 80 47 254*0 bf 48 126*0 10
+8c 126*0 4b 61 254*0 80 49 126*0
+de 2e 126*0 bf cc 254*0 80 46
+254*0 48 80 255*0 28 126*0 bf 48
+126*0 80 43 254*0 bf 48 126*0 86
+31 126*0 ce 7d 254*0 de 5e 126*0
+5e de 126*0 80 44 254*0 ce 7d
+254*0 14 49 254*0 1 7d 126*0 ce
+5e 126*0 1 f 254*0 bf 48 126*0
+2c 1c 126*0 b5 255*0 48 b3 126*0
+84 21 126*0 bf 48 254*0 80 47
+254*0 f0 de 255*0 13 126*0 1d 10
+126*0 80 41 254*0 bf 48 126*0 83
+31 126*0 ce 7d 254*0 de 5e 126*0
+de ce 126*0 bf 48 254*0 ce 7d
+254*0 3a 18 254*0 de 5e 126*0 de
+ce 126*0 80 46 254*0 bf 95 254*0
+80 4a 254*0 60 48 126*0 81 31
+126*0 ff cc 254*0 80 45 254*0 de
+2b 254*0 e0 b3 126*0 de 2b 126*0
+bf 48 254*0 80 42 126*0 4b 80
+126*0 1 f 254*0 de 5e 126*0 de
+ce 126*0 ce 7d 254*0 80 43 254*0
+49 61 254*0 ff b3 126*0 80 de
+126*0 bf 95 254*0 80 46 126*0 f0
+de 126*0 80 48 254*0 7d 80 126*0
+4b 80 126*0 80 49 254*0 96 48
+254*0 7d ff 254*0 e 95 126*0 1c
+41 126*0 bf 48 254*0 80 40 126*0
+4a 80 126*0 80 4a 254*0 de 5e
+126*0 ff f0 126*0 80 4b 254*0 80
+41 254*0 d8 255*0 de 5e 126*0 ce
+5e 126*0 ce 7d 254*0 80 44 254*0
+14 49 254*0 cd 127*0 4a 80 126*0
+ff cc 254*0 bf 48 254*0 40 bf
+254*0 5 127*0 ff f0 126*0 bf 48
+254*0 80 41 126*0 40 c1 126*0 80
+4b 254*0 de 5e 126*0 ce 5e 126*0
+cd 255*0 80 42 254*0 80 48 254*0
+80 40 126*0 de ce 126*0 ce 7d
+254*0 80 45 126*0 41 1d 126*0 49
+80 255*0 7d 126*0 40 c1 126*0 80
+48 254*0 bf 48 254*0 ce 5e 254*0
+d0 d1 126*0 8c ce 126*0 bf 48
+254*0 80 47 126*0 40 c1 126*0 80
+49 254*0 de 5e 126*0 5e 4a 126*0
+80 4a 254*0 80 40 254*0 11 255*0
+de 5e 126*0 5e de 126*0 ce 7d
+254*0 1 f 254*0 61 14 254*0 80
+43 126*0 40 c1 126*0 ff cc 254*0
+bf 48 254*0 bf de 254*0 d9 ff
+126*0 2b bf 126*0 80 44 254*0 bf
+48 126*0 de 2d 126*0 ff 95 254*0
+de 5e 126*0 ce 5e 126*0 80 45
+254*0 ce 7d 254*0 49 80 254*0 d2
+ce 126*0 7d 80 126*0 80 40 254*0
+bf 48 126*0 48 ff 126*0 ce 7d
+254*0 b3 a 126*0 80 80 126*0 bf
+48 254*0 cd 255*0 8f ce 254*0 cd
+127*0 de 2c 126*0 80 42 254*0 bf
+48 126*0 de 2e 126*0 ce 7d 254*0
+de 5e 126*0 ce 7d 126*0 c4 48
+254*0 ce 7d 254*0 61 14 254*0 b3
+127*0 5e de 126*0 80 47 254*0 bf
+48 126*0 10 8c 126*0 4b 61 254*0
+80 49 126*0 de 2e 126*0 bf cc
+254*0 80 46 254*0 48 80 255*0 28
+126*0 bf 48 126*0 80 43 254*0 bf
+48 126*0 86 31 126*0 ce 7d 254*0
+de 5e 126*0 5e de 126*0 80 44
+254*0 ce 7d 254*0 14 49 254*0 1
+7d 126*0 ce 5e 126*0 1 f 254*0
+bf 48 126*0 2c 1c 126*0 b5 255*0
+48 b3 126*0 84 21 126*0 bf 48
+254*0 80 47 254*0 f0 de 255*0 13
+126*0 1d 10 126*0 80 41 254*0 bf
+48 126*0 83 31 126*0 ce 7d 254*0
+de 5e 126*0 de ce 126*0 bf 48
+254*0 ce 7d 254*0 3a 18 254*0 de
+5e 126*0 de ce 126*0 80 46 254*0
+bf 95 254*0 80 4a 254*0 60 48
+126*0 81 31 126*0 ff cc 254*0 80
+45 254*0 de 2b 254*0 e0 b3 126*0
+de 2b 126*0 bf 48 254*0 80 42
+126*0 4b 80 126*0 1 f 254*0 de
+5e 126*0 de ce 126*0 ce 7d 254*0
+80 43 254*0 49 61 254*0 ff b3
+126*0 80 de 126*0 bf 95 254*0 80
+46 126*0 f0 de 126*0 80 48 254*0
+7d 80 126*0 4b 80 126*0 80 49
+254*0 96 48 254*0 7d ff 254*0 e
+95 126*0 1c 41 126*0 bf 48 254*0
+80 40 126*0 4a 80 126*0 80 4a
+254*0 de 5e 126*0 ff f0 126*0 80
+4b 254*0 80 41 254*0 d8 255*0 de
+5e 126*0 ce 5e 126*0 ce 7d 254*0
+80 44 254*0 14 49 254*0 cd 127*0
+4a 80 126*0 ff cc 254*0 bf 48
+254*0 40 bf 254*0 5 127*0 ff f0
+126*0 bf 48 254*0 80 41 126*0 40
+c1 126*0 80 4b 254*0 de 5e 126*0
+ce 5e 126*0 cd 255*0 80 42 254*0
+80 48 254*0 80 40 126*0 de ce
+126*0 ce 7d 254*0 80 45 126*0 41
+1d 126*0 49 80 255*0 7d 126*0 40
+c1 126*0 80 48 254*0 bf 48 254*0
+ce 5e 254*0 d0 d1 126*0 8c ce
+126*0 bf 48 254*0 80 47 126*0 40
+c1 126*0 80 49 254*0 de 5e 126*0
+5e 4a 126*0 80 4a 254*0 80 40
+254*0 11 255*0 de 5e 126*0 5e de
+126*0 ce 7d 254*0 1 f 254*0 61
+14 254*0 80 43 126*0 40 c1 126*0
+ff cc 254*0 bf 48 254*0 bf de
+254*0 d9 ff 126*0 2b bf 126*0 80
+44 254*0 bf 48 126*0 de 2d 126*0
+ff 95 254*0 de 5e 126*0 ce 5e
+126*0 80 45 254*0 ce 7d 254*0 49
+80 254*0 d2 ce 126*0 7d 80 126*0
+80 40 254*0 bf 48 126*0 48 ff
+126*0 ce 7d 254*0 b3 a 126*0 80
+80 126*0 bf 48 254*0 cd 255*0 8f
+ce 254*0 cd 127*0 de 2c 126*0 80
+42 254*0 bf 48 126*0 de 2e 126*0
+ce 7d 254*0 de 5e 126*0 ce 7d
+126*0 c4 48 254*0 ce 7d 254*0 61
+14 254*0 b3 127*0 5e de 126*0 80
+47 254*0 bf 48 126*0 10 8c 126*0
+4b 61 254*0 80 49 126*0 de 2e
+126*0 bf cc 254*0 80 46 254*0 48
+80 255*0 28 126*0 bf 48 126*0 80
+43 254*0 bf 48 126*0 86 31 126*0
+ce 7d 254*0 de 5e 126*0 5e de
+126*0 80 44 254*0 ce 7d 254*0 14
+49 254*0 1 7d 126*0 ce 5e 126*0
+1 f 254*0 bf 48 126*0 2c 1c
+126*0 b5 255*0 48 b3 126*0 84 21
+126*0 bf 48 254*0 80 47 254*0 f0
+de 255*0 13 126*0 1d 10 126*0 80
+41 254*0 bf 48 126*0 83 31 126*0
+ce 7d 254*0 de 5e 126*0 de ce
+126*0 bf 48 254*0 ce 7d 254*0 3a
+18 254*0 de 5e 126*0 de ce 126*0
+80 46 254*0 bf 95 254*0 80 4a
+254*0 60 48 126*0 81 31 126*0 ff
+cc 254*0 80 45 254*0 de 2b 254*0
+e0 b3 126*0 de 2b 126*0 bf 48
+254*0 80 42 126*0 4b 80 126*0 1
+f 254*0 de 5e 126*0 de ce 126*0
+ce 7d 254*0 80 43 254*0 49 61
+254*0 ff b3 126*0 80 de 126*0 bf
+95 254*0 80 46 126*0 f0 de 126*0
+80 48 254*0 7d 80 126*0 4b 80
+126*0 80 49 254*0 96 48 254*0 7d
+ff 254*0 e 95 126*0 1c 41 126*0
+bf 48 254*0 80 40 126*0 4a 80
+126*0 80 4a 254*0 de 5e 126*0 ff
+f0 126*0 80 4b 254*0 80 41 254*0
+d8 255*0 de 5e 126*0 ce 5e 126*0
+ce 7d 254*0 80 44 254*0 14 49
+254*0 cd 127*0 4a 80 126*0 ff cc
+254*0 bf 48 254*0 40 bf 254*0 5
+127*0 ff f0 126*0 bf 48 254*0 80
+41 126*0 40 c1 126*0 80 4b 254*0
+de 5e 126*0 ce 5e 126*0 cd 255*0
+80 42 254*0 80 48 254*0 80 40
+126*0 de ce 126*0 ce 7d 254*0 80
+45 126*0 41 1d 126*0 49 80 255*0
+7d 126*0 40 c1 126*0 80 48 254*0
+bf 48 254*0 ce 5e 254*0 d0 d1
+126*0 8c ce 126*0 bf 48 254*0 80
+47 126*0 40 c1 126*0 80 49 254*0
+de 5e 126*0 5e 4a 126*0 80 4a
+254*0 80 40 254*0 11 255*0 de 5e
+126*0 5e de 126*0 ce 7d 254*0 1
+f 254*0 61 14 254*0 80 43 126*0
+40 c1 126*0 ff cc 254*0 bf 48
+254*0 bf de
 </a>
       <a name="label" val="MEM_ROM"/>
     </comp>
@@ -38771,514 +39531,6 @@ d1 78 1f 98 d1 78 1f 9a
     <wire from="(940,1240)" to="(1090,1240)"/>
     <wire from="(940,1590)" to="(1090,1590)"/>
     <wire from="(950,880)" to="(1100,880)"/>
-  </circuit>
-  <circuit name="T74HC191">
-    <a name="appearance" val="custom"/>
-    <a name="circuit" val="T74HC191"/>
-    <a name="circuitnamedboxfixedsize" val="true"/>
-    <a name="clabelfont" val="SansSerif bold 5"/>
-    <a name="simulationFrequency" val="1.0"/>
-    <appear>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="118" y="87">CLKEN</text>
-      <text dominant-baseline="central" fill="#000473" font-family="SansSerif" font-size="13" font-style="italic" font-weight="bold" text-anchor="middle" x="128" y="71">74HC191</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="194" y="93"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="80" y="55">A</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="5" font-weight="bold" text-anchor="middle" x="136" y="52">MAX</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="199" y="55">D</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="94" y="93"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="174" y="40"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="160" y="87">Qc</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="54" y="93"/>
-      <path d="M50,63 Q58,62 58,70" fill="none" stroke="#000000"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="60" y="55">Vcc</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="54" y="40"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="140" y="87">D/U</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="200" y="86">Gnd</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="154" y="93"/>
-      <path d="M58,70 Q58,77 50,76" fill="none" stroke="#000000"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="179" y="55">C</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="74" y="93"/>
-      <polyline fill="none" points="110,82 128,82" stroke="#000000"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="99" y="55">CLK</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="134" y="40"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="159" y="55">LOAD</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="100" y="87">Qa</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="114" y="40"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="74" y="40"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="119" y="55">RCO</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="180" y="87">Qd</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="154" y="40"/>
-      <rect fill="none" height="46" rx="4" ry="4" stroke="#000000" width="160" x="50" y="47"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="194" y="40"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="80" y="87">Qb</text>
-      <polyline fill="none" points="143,82 146,82" stroke="#000000"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="94" y="40"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="114" y="93"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="60" y="87">B</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="174" y="93"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="134" y="93"/>
-      <polyline fill="none" points="113,51 126,51" stroke="#000000"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="5" font-weight="bold" text-anchor="middle" x="142" y="59">MIN</text>
-      <polyline fill="none" points="132,57 148,52" stroke="#000000"/>
-      <circ-anchor facing="east" x="50" y="40"/>
-      <circ-port dir="in" pin="350,270" x="80" y="40"/>
-      <circ-port dir="in" pin="350,290" x="60" y="100"/>
-      <circ-port dir="in" pin="350,310" x="180" y="40"/>
-      <circ-port dir="in" pin="350,330" x="200" y="40"/>
-      <circ-port dir="in" pin="350,370" x="120" y="100"/>
-      <circ-port dir="in" pin="350,400" x="140" y="100"/>
-      <circ-port dir="in" pin="350,430" x="100" y="40"/>
-      <circ-port dir="in" pin="350,460" x="160" y="40"/>
-      <circ-port dir="out" pin="550,260" x="100" y="100"/>
-      <circ-port dir="out" pin="550,280" x="80" y="100"/>
-      <circ-port dir="out" pin="550,300" x="160" y="100"/>
-      <circ-port dir="out" pin="550,320" x="180" y="100"/>
-      <circ-port dir="out" pin="550,370" x="140" y="40"/>
-      <circ-port dir="out" pin="550,430" x="120" y="40"/>
-    </appear>
-    <comp lib="0" loc="(350,270)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="A"/>
-    </comp>
-    <comp lib="0" loc="(350,290)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="B"/>
-    </comp>
-    <comp lib="0" loc="(350,310)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="C"/>
-    </comp>
-    <comp lib="0" loc="(350,330)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="D"/>
-    </comp>
-    <comp lib="0" loc="(350,370)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="nCLKEN"/>
-    </comp>
-    <comp lib="0" loc="(350,370)" name="Tunnel">
-      <a name="label" val="nCLKEN"/>
-    </comp>
-    <comp lib="0" loc="(350,400)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="D_nU"/>
-    </comp>
-    <comp lib="0" loc="(350,400)" name="Tunnel">
-      <a name="label" val="D_nU"/>
-    </comp>
-    <comp lib="0" loc="(350,430)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="CLK"/>
-    </comp>
-    <comp lib="0" loc="(350,430)" name="Tunnel">
-      <a name="label" val="CLK"/>
-    </comp>
-    <comp lib="0" loc="(350,460)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="nLOAD"/>
-    </comp>
-    <comp lib="0" loc="(350,460)" name="Tunnel">
-      <a name="label" val="nLOAD"/>
-    </comp>
-    <comp lib="0" loc="(370,340)" name="Splitter">
-      <a name="appear" val="right"/>
-      <a name="facing" val="west"/>
-      <a name="fanout" val="4"/>
-      <a name="incoming" val="4"/>
-      <a name="spacing" val="2"/>
-    </comp>
-    <comp lib="0" loc="(370,340)" name="Tunnel">
-      <a name="label" val="D"/>
-      <a name="width" val="4"/>
-    </comp>
-    <comp lib="0" loc="(390,530)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="nLOAD"/>
-    </comp>
-    <comp lib="0" loc="(390,570)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="nCLKEN"/>
-    </comp>
-    <comp lib="0" loc="(410,620)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="CLK"/>
-    </comp>
-    <comp lib="0" loc="(410,750)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="CLK"/>
-    </comp>
-    <comp lib="0" loc="(420,670)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="MAX_MIN"/>
-    </comp>
-    <comp lib="0" loc="(420,710)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="nCLKEN"/>
-    </comp>
-    <comp lib="0" loc="(430,540)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="D"/>
-      <a name="width" val="4"/>
-    </comp>
-    <comp lib="0" loc="(450,500)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="D_nU"/>
-    </comp>
-    <comp lib="0" loc="(500,560)" name="Constant">
-      <a name="facing" val="north"/>
-      <a name="value" val="0x0"/>
-    </comp>
-    <comp lib="0" loc="(530,330)" name="Splitter">
-      <a name="fanout" val="4"/>
-      <a name="incoming" val="4"/>
-      <a name="spacing" val="2"/>
-    </comp>
-    <comp lib="0" loc="(530,330)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="Q"/>
-      <a name="width" val="4"/>
-    </comp>
-    <comp lib="0" loc="(550,260)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="Qa"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(550,280)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="Qb"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(550,300)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="Qc"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(550,320)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="Qd"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(550,370)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="MAX_MIN"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(550,370)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="MAX_MIN"/>
-    </comp>
-    <comp lib="0" loc="(550,430)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="nRCO"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(550,430)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="nRCO"/>
-    </comp>
-    <comp lib="0" loc="(580,540)" name="Tunnel">
-      <a name="label" val="Q"/>
-      <a name="width" val="4"/>
-    </comp>
-    <comp lib="0" loc="(580,570)" name="Tunnel">
-      <a name="label" val="MAX_MIN"/>
-    </comp>
-    <comp lib="0" loc="(620,710)" name="Tunnel">
-      <a name="label" val="nRCO"/>
-    </comp>
-    <comp lib="1" loc="(420,570)" name="NOT Gate"/>
-    <comp lib="1" loc="(450,710)" name="NOT Gate"/>
-    <comp lib="1" loc="(450,750)" name="NOT Gate"/>
-    <comp lib="1" loc="(480,500)" name="NOT Gate"/>
-    <comp lib="1" loc="(480,530)" name="NOT Gate"/>
-    <comp lib="1" loc="(580,710)" name="NAND Gate">
-      <a name="inputs" val="3"/>
-    </comp>
-    <comp lib="5" loc="(510,540)" name="Counter">
-      <a name="appearance" val="classic"/>
-      <a name="max" val="0xf"/>
-      <a name="width" val="4"/>
-    </comp>
-    <wire from="(390,530)" to="(450,530)"/>
-    <wire from="(410,620)" to="(490,620)"/>
-    <wire from="(410,750)" to="(420,750)"/>
-    <wire from="(420,570)" to="(440,570)"/>
-    <wire from="(420,670)" to="(460,670)"/>
-    <wire from="(430,540)" to="(480,540)"/>
-    <wire from="(440,550)" to="(440,570)"/>
-    <wire from="(440,550)" to="(480,550)"/>
-    <wire from="(450,710)" to="(520,710)"/>
-    <wire from="(450,750)" to="(470,750)"/>
-    <wire from="(460,670)" to="(460,690)"/>
-    <wire from="(460,690)" to="(520,690)"/>
-    <wire from="(470,730)" to="(470,750)"/>
-    <wire from="(470,730)" to="(520,730)"/>
-    <wire from="(480,500)" to="(490,500)"/>
-    <wire from="(490,500)" to="(490,520)"/>
-    <wire from="(490,560)" to="(490,620)"/>
-    <wire from="(510,540)" to="(580,540)"/>
-    <wire from="(510,550)" to="(560,550)"/>
-    <wire from="(560,550)" to="(560,570)"/>
-    <wire from="(560,570)" to="(580,570)"/>
-    <wire from="(580,710)" to="(620,710)"/>
-  </circuit>
-  <circuit name="T74HC574">
-    <a name="appearance" val="custom"/>
-    <a name="circuit" val="T74HC574"/>
-    <a name="circuitnamedboxfixedsize" val="true"/>
-    <a name="simulationFrequency" val="1.0"/>
-    <appear>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="134" y="40"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="74" y="40"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="218" y="86">Gnd</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="120" y="54">Q3</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="114" y="40"/>
-      <path d="M38,70 Q38,77 30,76" fill="none" stroke="#000000"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="41" y="86">OE</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="139" y="54">Q4</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="74" y="93"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="40" y="55">Vcc</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="114" y="93"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="94" y="40"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="34" y="93"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="134" y="93"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="60" y="54">Q0</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="80" y="54">Q1</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="54" y="40"/>
-      <path d="M30,63 Q38,62 38,70" fill="none" stroke="#000000"/>
-      <polyline fill="none" points="36,82 47,82" stroke="#000000"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="217" y="54">CLK</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="179" y="54">Q6</text>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="154" y="93"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="174" y="93"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="174" y="40"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="54" y="93"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="94" y="93"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="199" y="54">Q7</text>
-      <text dominant-baseline="central" fill="#000473" font-family="SansSerif" font-size="13" font-style="italic" font-weight="bold" text-anchor="middle" x="130" y="69">74HC574</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="160" y="54">Q5</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="100" y="54">Q2</text>
-      <rect fill="none" height="46" rx="4" ry="4" stroke="#000000" width="201" x="30" y="47"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="154" y="40"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="34" y="40"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="214" y="93"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="194" y="93"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="214" y="40"/>
-      <rect fill="none" height="7" stroke="#000000" width="12" x="194" y="40"/>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="139" y="86">D4</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="80" y="86">D1</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="120" y="86">D3</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="179" y="86">D6</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="100" y="86">D2</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="160" y="86">D5</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="199" y="86">D7</text>
-      <text dominant-baseline="central" font-family="DejaVu Sans Mono" font-size="7" font-weight="bold" text-anchor="middle" x="60" y="86">D0</text>
-      <circ-anchor facing="east" x="30" y="40"/>
-      <circ-port dir="in" pin="420,490" x="60" y="100"/>
-      <circ-port dir="in" pin="420,510" x="80" y="100"/>
-      <circ-port dir="in" pin="420,530" x="100" y="100"/>
-      <circ-port dir="in" pin="420,550" x="120" y="100"/>
-      <circ-port dir="in" pin="420,570" x="140" y="100"/>
-      <circ-port dir="in" pin="420,590" x="160" y="100"/>
-      <circ-port dir="in" pin="420,610" x="180" y="100"/>
-      <circ-port dir="in" pin="420,630" x="200" y="100"/>
-      <circ-port dir="in" pin="420,720" x="40" y="100"/>
-      <circ-port dir="in" pin="420,750" x="220" y="40"/>
-      <circ-port dir="out" pin="850,490" x="60" y="40"/>
-      <circ-port dir="out" pin="850,510" x="80" y="40"/>
-      <circ-port dir="out" pin="850,530" x="100" y="40"/>
-      <circ-port dir="out" pin="850,550" x="120" y="40"/>
-      <circ-port dir="out" pin="850,570" x="140" y="40"/>
-      <circ-port dir="out" pin="850,590" x="160" y="40"/>
-      <circ-port dir="out" pin="850,610" x="180" y="40"/>
-      <circ-port dir="out" pin="850,630" x="200" y="40"/>
-    </appear>
-    <comp lib="0" loc="(420,490)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="D0"/>
-    </comp>
-    <comp lib="0" loc="(420,510)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="D1"/>
-    </comp>
-    <comp lib="0" loc="(420,530)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="D2"/>
-    </comp>
-    <comp lib="0" loc="(420,550)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="D3"/>
-    </comp>
-    <comp lib="0" loc="(420,570)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="D4"/>
-    </comp>
-    <comp lib="0" loc="(420,590)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="D5"/>
-    </comp>
-    <comp lib="0" loc="(420,610)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="D6"/>
-    </comp>
-    <comp lib="0" loc="(420,630)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="D7"/>
-    </comp>
-    <comp lib="0" loc="(420,720)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="initial" val="0x1"/>
-      <a name="label" val="nOE"/>
-    </comp>
-    <comp lib="0" loc="(420,720)" name="Tunnel">
-      <a name="label" val="nOE"/>
-    </comp>
-    <comp lib="0" loc="(420,750)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="label" val="CLK"/>
-    </comp>
-    <comp lib="0" loc="(420,750)" name="Tunnel">
-      <a name="label" val="CLK"/>
-    </comp>
-    <comp lib="0" loc="(440,640)" name="Splitter">
-      <a name="appear" val="right"/>
-      <a name="facing" val="west"/>
-      <a name="fanout" val="8"/>
-      <a name="incoming" val="8"/>
-      <a name="spacing" val="2"/>
-    </comp>
-    <comp lib="0" loc="(440,640)" name="Tunnel">
-      <a name="label" val="D"/>
-      <a name="width" val="8"/>
-    </comp>
-    <comp lib="0" loc="(670,1000)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="CLK"/>
-    </comp>
-    <comp lib="0" loc="(700,940)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="D"/>
-      <a name="width" val="8"/>
-    </comp>
-    <comp lib="0" loc="(740,960)" name="Constant"/>
-    <comp lib="0" loc="(750,870)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="nOE"/>
-    </comp>
-    <comp lib="0" loc="(770,1000)" name="Constant">
-      <a name="facing" val="north"/>
-      <a name="value" val="0x0"/>
-    </comp>
-    <comp lib="0" loc="(830,640)" name="Splitter">
-      <a name="fanout" val="8"/>
-      <a name="incoming" val="8"/>
-      <a name="spacing" val="2"/>
-    </comp>
-    <comp lib="0" loc="(830,640)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="Q"/>
-      <a name="width" val="8"/>
-    </comp>
-    <comp lib="0" loc="(850,490)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="O0"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(850,510)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="O1"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(850,530)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="O2"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(850,550)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="O3"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(850,570)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="O4"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(850,590)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="O5"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(850,610)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="O6"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(850,630)" name="Pin">
-      <a name="appearance" val="NewPins"/>
-      <a name="facing" val="west"/>
-      <a name="label" val="O7"/>
-      <a name="type" val="output"/>
-    </comp>
-    <comp lib="0" loc="(910,940)" name="Tunnel">
-      <a name="label" val="Q"/>
-      <a name="width" val="8"/>
-    </comp>
-    <comp lib="0" loc="(990,710)" name="Splitter">
-      <a name="bit1" val="0"/>
-      <a name="bit2" val="0"/>
-      <a name="bit3" val="0"/>
-      <a name="bit4" val="1"/>
-      <a name="bit5" val="1"/>
-      <a name="bit6" val="1"/>
-      <a name="bit7" val="1"/>
-      <a name="incoming" val="8"/>
-    </comp>
-    <comp lib="0" loc="(990,710)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="D"/>
-      <a name="width" val="8"/>
-    </comp>
-    <comp lib="1" loc="(810,870)" name="NOT Gate"/>
-    <comp lib="1" loc="(860,940)" name="Controlled Buffer">
-      <a name="control" val="left"/>
-      <a name="width" val="8"/>
-    </comp>
-    <comp lib="5" loc="(740,910)" name="Register">
-      <a name="appearance" val="logisim_evolution"/>
-    </comp>
-    <comp lib="6" loc="(1080,650)" name="Hex Digit Display">
-      <a name="label" val="L1"/>
-    </comp>
-    <comp lib="6" loc="(1120,650)" name="Hex Digit Display">
-      <a name="label" val="L0"/>
-    </comp>
-    <wire from="(1010,690)" to="(1120,690)"/>
-    <wire from="(1010,700)" to="(1080,700)"/>
-    <wire from="(1080,650)" to="(1080,700)"/>
-    <wire from="(1120,650)" to="(1120,690)"/>
-    <wire from="(670,1000)" to="(680,1000)"/>
-    <wire from="(680,980)" to="(680,1000)"/>
-    <wire from="(680,980)" to="(740,980)"/>
-    <wire from="(700,940)" to="(740,940)"/>
-    <wire from="(750,870)" to="(780,870)"/>
-    <wire from="(800,940)" to="(840,940)"/>
-    <wire from="(810,870)" to="(850,870)"/>
-    <wire from="(850,870)" to="(850,930)"/>
-    <wire from="(860,940)" to="(910,940)"/>
   </circuit>
   <circuit name="latch_testing">
     <a name="appearance" val="logisim_evolution"/>

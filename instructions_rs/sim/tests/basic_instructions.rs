@@ -69,7 +69,7 @@ fn mv_istr() {
 
 #[test]
 fn mv_istr_2() {
-    let source = " mv A, 10
+    let source = "mv A, 10
             mv B, A\n";
     let final_state = run_program(source.into()).unwrap();
     assert_eq!(final_state.a.state(), Some(10));
@@ -78,7 +78,7 @@ fn mv_istr_2() {
 
 #[test]
 fn add_istr() {
-    let source = " mv X, 5
+    let source = "mv X, 5
             mv Y, 10
             add X, Y
             \n";
