@@ -101,6 +101,7 @@ pub enum InstructionType {
     Dec(AddressRegister),
     Inc(AddressRegister),
     Halt,
+    Breakpoint,
     Error,
     Nop,
 }
@@ -202,6 +203,7 @@ impl InstructionType {
             }
             InstructionType::Dec(_) => "dec",
             InstructionType::Inc(_) => "inc",
+            InstructionType::Breakpoint => "breakpoint",
             InstructionType::Halt => "halt",
             InstructionType::Error => "error",
             InstructionType::Nop => "nop",
@@ -313,7 +315,7 @@ impl InstructionType {
             }
 
             // istr (no arguments)
-            InstructionType::Halt | InstructionType::Error | InstructionType::Nop => vec![],
+            InstructionType::Halt | InstructionType::Error | InstructionType::Nop | InstructionType::Breakpoint => vec![],
         }
     }
 
@@ -1015,6 +1017,16 @@ pub fn halt_instruction() -> Instruction {
         InstructionType::Halt,
         "halt".to_string(),
         InstructionImpl::Simple(InstructionTemplate(halt)),
+    )
+}
+pub fn breakpoint_instruction() -> Instruction{
+    // count up before halting, allows continuing program by resetting opcode registers and step counter
+    let breakpoint = vec![[PcCnt, Halt].into()];
+
+    Instruction::new(
+        InstructionType::Breakpoint,
+        "breakpoint".to_string(),
+        InstructionImpl::Simple(InstructionTemplate(breakpoint)),
     )
 }
 

@@ -8,6 +8,7 @@ start:
 	add A, 0
 
 	; push return addr fib before data
+	breakpoint
 	jsr(fib_32)
 
 	; retrieve result from stack into registers
@@ -94,6 +95,8 @@ fib_32 {
 		}
 	}
 
+	breakpoint
+
 	loop {
 		; a = a + b
 		sum_routine(0x8040, 0x8044, sum_u32)
@@ -141,6 +144,8 @@ fib_32 {
 		cmp X, 0
 		jnz MAR
 	}
+
+	breakpoint
 
 	; want to store result to stack, so must save return addr elsewhere
 	; get return address and save it to memory, next step changes stack

@@ -22,9 +22,10 @@ pub fn build_all_instructions() -> (Vec<Rc<RefCell<Instruction>>>, IstrSet) {
     let mut all_istrs = Vec::new();
 
     // place some special instructions for specific spots before any others
-    for istr in [error_instruction(), halt_instruction(), nop_instruction()] {
+    for istr in [error_instruction(), halt_instruction(), nop_instruction(),breakpoint_instruction()] {
         let idx = match istr.istr_type() {
             InstructionType::Error => 0,
+            InstructionType::Breakpoint => 253,
             InstructionType::Nop => 254,
             InstructionType::Halt => 255,
             _ => unreachable!(),
