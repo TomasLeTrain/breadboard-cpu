@@ -1,25 +1,19 @@
-macro_rules! println {
-    ($($rest:tt)*) => {
-        #[cfg(debug_assertions)]
-        std::println!($($rest)*)
-    }
-}
-
 use std::{
+    cell::RefCell,
     fs::File,
     io::Read,
+    rc::Rc,
     sync::{Arc, RwLock},
 };
 
 use opcode_gen::{
-    action::{self, Action},
-    diagnostic_from_addr, get_instruction_set,
-    instructions::IstrSet,
-    opcode::Opcode,
-    output::Output,
+    action::Action, diagnostic_from_addr, get_instruction_set, instructions::IstrSet,
+    opcode::Opcode, output::Output,
 };
 
-use crate::VideoState;
+use crate::{EntryCategory, VideoState, logger::Logger};
+
+use crate::logger::LoggerEntry;
 
 enum AluOp {
     Addition, // carry decided independently
@@ -206,13 +200,15 @@ impl Default for KeyboardRegister {
 pub struct AddressRegister {
     state: Option<u16>,
     name: String,
+    logger: Rc<RefCell<Logger>>,
 }
 
 impl AddressRegister {
-    fn new(name: &str) -> Self {
+    fn new(name: &str, logger: Rc<RefCell<Logger>>) -> Self {
         Self {
             state: None,
             name: name.to_string(),
+            logger,
         }
     }
 
@@ -221,33 +217,48 @@ impl AddressRegister {
     }
 
     fn load_high(&mut self, val: u8) {
-        println!("load {val:x} into high of {}", self.name);
+        self.logger.borrow_mut().add_entry(LoggerEntry::new(
+            EntryCategory::Debug,
+            format!("load {val:x} into high of {}", self.name),
+        ));
         let new_val = (self.state.unwrap() & 0xff) | ((val as u16) << 8);
         self.state = Some(new_val);
     }
 
     fn load_low(&mut self, val: u8) {
-        println!("load {val:x} into low of {}", self.name);
+        self.logger.borrow_mut().add_entry(LoggerEntry::new(
+            EntryCategory::Debug,
+            format!("load {val:x} into low of {}", self.name),
+        ));
         let new_val = (self.state.unwrap() & !0xff) | (val as u16);
         self.state = Some(new_val);
     }
 
     fn increment(&mut self) {
-        println!("increment {}", self.name);
+        self.logger.borrow_mut().add_entry(LoggerEntry::new(
+            EntryCategory::Debug,
+            format!("increment {}", self.name),
+        ));
         if let Some(e) = &mut self.state {
             *e += 1
         }
     }
 
     fn decrement(&mut self) {
-        println!("decrement {}", self.name);
+        self.logger.borrow_mut().add_entry(LoggerEntry::new(
+            EntryCategory::Debug,
+            format!("decrement {}", self.name),
+        ));
         if let Some(e) = &mut self.state {
             *e -= 1
         }
     }
 
     fn aout(&self) -> Option<u16> {
-        println!("aout value {:x?} from {}", self.state, self.name);
+        self.logger.borrow_mut().add_entry(LoggerEntry::new(
+            EntryCategory::Debug,
+            format!("aout value {:x?} from {}", self.state, self.name),
+        ));
         self.state
     }
 
@@ -260,19 +271,29 @@ pub trait DataRegister {
     fn state_as_mut(&mut self) -> &mut Option<u8>;
     fn state(&self) -> Option<u8>;
     fn name(&self) -> &str;
+    fn logger(&self) -> &Rc<RefCell<Logger>>;
 
     fn load(&mut self, val: u8) {
-        println!("load {val:x} into {}", self.name());
+        self.logger().borrow_mut().add_entry(LoggerEntry::new(
+            EntryCategory::Debug,
+            format!("load {val:x} into {}", self.name()),
+        ));
         *self.state_as_mut() = Some(val);
     }
 
     fn bout(&self) -> Option<u8> {
-        println!("bout {:x?} from {}", self.state(), self.name());
+        self.logger().borrow_mut().add_entry(LoggerEntry::new(
+            EntryCategory::Debug,
+            format!("bout {:x?} from {}", self.state(), self.name()),
+        ));
         self.state()
     }
 
     fn reset(&mut self) {
-        println!("reset {}", self.name());
+        self.logger().borrow_mut().add_entry(LoggerEntry::new(
+            EntryCategory::Debug,
+            format!("reset {}", self.name()),
+        ));
         *self.state_as_mut() = Some(0);
     }
 }
@@ -280,13 +301,15 @@ pub trait DataRegister {
 pub struct Register {
     state: Option<u8>,
     name: String,
+    logger: Rc<RefCell<Logger>>,
 }
 
 impl Register {
-    fn new(name: &str) -> Self {
+    fn new(name: &str, logger: Rc<RefCell<Logger>>) -> Self {
         Self {
             state: None,
             name: name.to_string(),
+            logger,
         }
     }
 }
@@ -303,11 +326,16 @@ impl DataRegister for Register {
     fn name(&self) -> &str {
         self.name.as_str()
     }
+
+    fn logger(&self) -> &Rc<RefCell<Logger>> {
+        &self.logger
+    }
 }
 
 pub struct ShiftRegister {
     state: Option<u8>,
     name: String,
+    logger: Rc<RefCell<Logger>>,
 }
 
 impl DataRegister for ShiftRegister {
@@ -322,13 +350,18 @@ impl DataRegister for ShiftRegister {
     fn name(&self) -> &str {
         self.name.as_str()
     }
+
+    fn logger(&self) -> &Rc<RefCell<Logger>> {
+        &self.logger
+    }
 }
 
 impl ShiftRegister {
-    fn new(name: &str) -> Self {
+    fn new(name: &str, logger: Rc<RefCell<Logger>>) -> Self {
         Self {
             state: None,
             name: name.to_string(),
+            logger,
         }
     }
 
@@ -348,6 +381,7 @@ impl ShiftRegister {
 pub struct CountRegister {
     state: Option<u8>,
     name: String,
+    logger: Rc<RefCell<Logger>>,
 }
 
 impl DataRegister for CountRegister {
@@ -362,13 +396,18 @@ impl DataRegister for CountRegister {
     fn name(&self) -> &str {
         self.name.as_str()
     }
+
+    fn logger(&self) -> &Rc<RefCell<Logger>> {
+        &self.logger
+    }
 }
 
 impl CountRegister {
-    fn new(name: &str) -> Self {
+    fn new(name: &str, logger: Rc<RefCell<Logger>>) -> Self {
         Self {
             state: None,
             name: name.to_string(),
+            logger,
         }
     }
 
@@ -381,12 +420,14 @@ impl CountRegister {
 
 pub struct Ram {
     state: Vec<Option<u8>>,
+    logger: Rc<RefCell<Logger>>,
 }
 
 impl Ram {
-    fn new(len: usize) -> Self {
+    fn new(len: usize, logger: Rc<RefCell<Logger>>) -> Self {
         Self {
             state: vec![None; len],
+            logger,
         }
     }
 
@@ -395,7 +436,10 @@ impl Ram {
     }
 
     fn write(&mut self, addr: u16, val: u8) {
-        println!("writing {val:x} at {addr:x} to ram");
+        self.logger.borrow_mut().add_entry(LoggerEntry::new(
+            EntryCategory::Debug,
+            format!("writing {val:x} at {addr:x} to ram"),
+        ));
         self.state[addr as usize] = Some(val);
     }
 
@@ -406,11 +450,13 @@ impl Ram {
 
 pub struct Rom {
     state: Vec<Option<u8>>,
+    logger: Rc<RefCell<Logger>>,
 }
 impl Rom {
-    fn new(len: usize) -> Self {
+    fn new(len: usize, logger: Rc<RefCell<Logger>>) -> Self {
         Self {
             state: vec![None; len],
+            logger,
         }
     }
 
@@ -482,34 +528,36 @@ pub struct CpuState {
 
     // used for debugging
     pub istr_set: IstrSet,
+
+    pub logger: Rc<RefCell<Logger>>,
 }
 
 impl CpuState {
-    pub fn new() -> Self {
+    pub fn new(logger: Rc<RefCell<Logger>>) -> Self {
         Self {
-            a: Register::new("A"),
-            b: Register::new("B"),
-            x: ShiftRegister::new("X"),
-            y: ShiftRegister::new("Y"),
-            z: Register::new("Z"),
-            flags: Register::new("FLAGS"),
+            a: Register::new("A", Rc::clone(&logger)),
+            b: Register::new("B", Rc::clone(&logger)),
+            x: ShiftRegister::new("X", Rc::clone(&logger)),
+            y: ShiftRegister::new("Y", Rc::clone(&logger)),
+            z: Register::new("Z", Rc::clone(&logger)),
+            flags: Register::new("FLAGS", Rc::clone(&logger)),
 
-            mar: AddressRegister::new("MAR"),
-            pc: AddressRegister::new("PC"),
-            sp: AddressRegister::new("SP"),
+            mar: AddressRegister::new("MAR", Rc::clone(&logger)),
+            pc: AddressRegister::new("PC", Rc::clone(&logger)),
+            sp: AddressRegister::new("SP", Rc::clone(&logger)),
 
-            ir: Register::new("IR"),
-            ir2: Register::new("IR2"),
+            ir: Register::new("IR", Rc::clone(&logger)),
+            ir2: Register::new("IR2", Rc::clone(&logger)),
 
-            step_counter: CountRegister::new("STEP"),
-            opcode_rom0: Rom::new(1 << 17),
-            opcode_rom1: Rom::new(1 << 17),
+            step_counter: CountRegister::new("STEP", Rc::clone(&logger)),
+            opcode_rom0: Rom::new(1 << 17, Rc::clone(&logger)),
+            opcode_rom1: Rom::new(1 << 17, Rc::clone(&logger)),
 
-            opcode_latch0: Register::new("OPCODE_LATCH1"),
-            opcode_latch1: Register::new("OPCODE_LATCH2"),
+            opcode_latch0: Register::new("OPCODE_LATCH1", Rc::clone(&logger)),
+            opcode_latch1: Register::new("OPCODE_LATCH2", Rc::clone(&logger)),
 
-            data_rom: Rom::new(1 << 17),
-            data_ram: Ram::new(1 << 15),
+            data_rom: Rom::new(1 << 17, Rc::clone(&logger)),
+            data_ram: Ram::new(1 << 15, Rc::clone(&logger)),
 
             video: Arc::new(RwLock::new(VideoState::new(1 << 15))),
 
@@ -524,6 +572,7 @@ impl CpuState {
             bus_val: None,
             addr_val: None,
             istr_set: get_instruction_set().1,
+            logger,
         }
     }
 
@@ -538,14 +587,20 @@ impl CpuState {
         if addr & 1 << 15 != 0 {
             // ram
             let data = self.data_ram.read(masked_addr);
-            println!("ram read {data:x?} from {masked_addr:x}");
+            self.logger.borrow_mut().add_entry(LoggerEntry::new(
+                EntryCategory::Debug,
+                format!("ram read {data:x?} from {masked_addr:x}"),
+            ));
             data
         } else {
             // rom
             let data = self
                 .data_rom
                 .read(assembler::asm_to_rom_addr(masked_addr as u32));
-            println!("rom read: {data:x?} from {masked_addr:x}");
+            self.logger.borrow_mut().add_entry(LoggerEntry::new(
+                EntryCategory::Debug,
+                format!("rom read: {data:x?} from {masked_addr:x}"),
+            ));
             data
         }
     }
@@ -622,7 +677,7 @@ impl CpuState {
                 Some((self.addr_value().unwrap() & 0xff) as u8)
             }
             3 => self.mem_read(),
-            4 => None, // MarCnt
+            4 => None, // MRcnt
             5 => self.z.bout(),
             6 => self.x.bout(),
             7 => self.y.bout(),
@@ -794,7 +849,7 @@ impl CpuState {
         // NOTE: update on bout pinout  changes
         match self.get_opcode_output().get_bout() {
             0..=3 => (),
-            4 => self.mar.increment(), // MarCnt
+            4 => self.mar.increment(), // MRcnt
             5..=14 => (),
             15 => self.halt = true, // Halt
             _ => unreachable!(),
@@ -821,15 +876,24 @@ impl CpuState {
         if self.clk {
             // low->high clock right now
             // perform whatever op
-            println!("low to high clk");
+            self.logger.borrow_mut().add_entry(LoggerEntry::new(
+                EntryCategory::Debug,
+                format!("low to high clk"),
+            ));
             self.perform_mutable_actions();
         } else {
             // high->low clock right now
             // clock in rom
-            println!("high to low clk");
+            self.logger.borrow_mut().add_entry(LoggerEntry::new(
+                EntryCategory::Debug,
+                format!("high to low clk"),
+            ));
 
             let opcode_addr = self.get_opcode_addr();
-            println!("opcode_addr: {opcode_addr:x}");
+            self.logger.borrow_mut().add_entry(LoggerEntry::new(
+                EntryCategory::Debug,
+                format!("opcode_addr: {opcode_addr:x}"),
+            ));
 
             // diagnostic_from_addr(opcode_addr, &self.istr_set);
 
@@ -838,10 +902,10 @@ impl CpuState {
             self.opcode_latch1
                 .load(self.opcode_rom1.read(opcode_addr).unwrap());
 
-            // println!("latched opcode stuff");
+            // self.logger.borrow_mut().add_entry(LoggerEntry::new(EntryCategory::Debug,format!("latched opcode stuff")));
 
             let control_actions = self.get_opcode_output();
-            // println!("control actions {:?}", control_actions.get_printable_data());
+            // self.logger.borrow_mut().add_entry(LoggerEntry::new(EntryCategory::Debug,format!("control actions {:?}", control_actions.get_printable_data())));
 
             self.alu.update(
                 opcode_addr,
@@ -921,11 +985,5 @@ impl CpuState {
 
     pub fn load_program(&mut self, program: Vec<u8>) {
         self.data_rom.load_image(program);
-    }
-}
-
-impl Default for CpuState {
-    fn default() -> Self {
-        Self::new()
     }
 }

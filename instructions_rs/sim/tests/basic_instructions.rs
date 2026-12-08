@@ -1,5 +1,10 @@
+use std::cell::RefCell;
+use std::rc::Rc;
+use std::sync::{Arc, RwLock};
+
 use assembler::parse_string;
 
+use sim::Logger;
 use sim::*;
 
 // TODO: add  fib test:
@@ -28,7 +33,13 @@ use sim::*;
 // ; }
 
 fn run_program(source: String) -> Result<CpuState, String> {
-    let mut state = CpuState::new();
+    let logger = Rc::new(RefCell::new(Logger::new(vec![
+        EntryCategory::HardwareUpdate,
+        EntryCategory::Debug,
+        EntryCategory::Fatal,
+    ])));
+
+    let mut state = CpuState::new(logger);
 
     state.load_opcode_roms("../opcode_gen/rom0.bin", "../opcode_gen/rom1.bin");
 
@@ -36,7 +47,9 @@ fn run_program(source: String) -> Result<CpuState, String> {
 
     if let Ok(asm_context) = asm_context {
         println!("{}", asm_context.format_pretty().unwrap());
-        state.load_program(asm_context.assembly().clone());
+        let asm_image = asm_context.assembly();
+        let rom_image = assembler::asm_to_rom_image(asm_image);
+        state.load_program(rom_image);
     } else {
         eprintln!("Error parsing file:");
         eprintln!("{:?}", asm_context.unwrap_err());

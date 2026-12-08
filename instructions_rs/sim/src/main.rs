@@ -2,16 +2,18 @@ use assembler::parse_file;
 use sdl3::render::ScaleMode;
 use sdl3::surface::Surface;
 use sdl3::sys::keycode::SDL_Keymod;
-use sim::{CpuState, DataRegister};
+use sim::{CpuState, DataRegister, EntryCategory, Logger};
+use std::cell::RefCell;
 use std::hint::spin_loop;
+use std::rc::Rc;
 
 use sdl3::event::Event;
 use sdl3::keyboard::Keycode;
 use sdl3::pixels::PixelFormat;
 use std::fs::File;
 use std::io::Read;
-use std::sync::Arc;
 use std::sync::mpsc::{self, TryRecvError};
+use std::sync::{Arc, RwLock};
 use std::time::Duration;
 
 enum CpuMessage {
@@ -25,7 +27,27 @@ enum VideoMessage {
 
 fn main() {
     // init cpu state
-    let mut state = CpuState::new();
+
+    // macro_rules! println {
+    //     ($($rest:tt)*) => {
+    //         #[cfg(debug_assertions)]
+    //         std::println!($($rest)*)
+    //     }
+    // }
+    #[cfg(debug_assertions)]
+    let logger = Rc::new(RefCell::new(Logger::new(vec![
+        EntryCategory::HardwareUpdate,
+        EntryCategory::Debug,
+        EntryCategory::Fatal,
+    ])));
+    #[cfg(not(debug_assertions))]
+    let logger = Rc::new(RefCell::new(Logger::new(vec![
+        // EntryCategory::HardwareUpdate,
+        // EntryCategory::Debug,
+        // EntryCategory::Fatal,
+    ])));
+
+    let mut state = CpuState::new(logger);
 
     let video = Arc::clone(&state.video);
 
