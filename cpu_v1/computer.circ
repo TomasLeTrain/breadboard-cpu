@@ -401,6 +401,17 @@
       <a name="label" val="ADDR_SELECT_BITS"/>
       <a name="width" val="2"/>
     </comp>
+    <comp lib="0" loc="(2340,790)" name="Splitter">
+      <a name="appear" val="right"/>
+      <a name="facing" val="north"/>
+      <a name="fanout" val="8"/>
+      <a name="incoming" val="8"/>
+    </comp>
+    <comp lib="0" loc="(2340,790)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="ALU_A"/>
+      <a name="width" val="8"/>
+    </comp>
     <comp lib="0" loc="(2370,1170)" name="Splitter">
       <a name="appear" val="center"/>
       <a name="bit0" val="none"/>
@@ -1914,11 +1925,11 @@
     </comp>
     <comp lib="0" loc="(6360,920)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="ALU_B0"/>
+      <a name="label" val="ALU_B4"/>
     </comp>
     <comp lib="0" loc="(6360,950)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="ALU_A0"/>
+      <a name="label" val="ALU_A4"/>
     </comp>
     <comp lib="0" loc="(6380,770)" name="Tunnel">
       <a name="facing" val="east"/>
@@ -1927,12 +1938,13 @@
     </comp>
     <comp lib="0" loc="(6380,800)" name="Splitter">
       <a name="bit0" val="none"/>
-      <a name="bit1" val="4"/>
-      <a name="bit3" val="0"/>
+      <a name="bit1" val="none"/>
+      <a name="bit2" val="none"/>
+      <a name="bit3" val="none"/>
       <a name="bit4" val="none"/>
-      <a name="bit5" val="none"/>
-      <a name="bit6" val="none"/>
-      <a name="bit7" val="none"/>
+      <a name="bit5" val="4"/>
+      <a name="bit6" val="2"/>
+      <a name="bit7" val="0"/>
       <a name="facing" val="south"/>
       <a name="fanout" val="5"/>
       <a name="incoming" val="8"/>
@@ -1957,12 +1969,13 @@
     </comp>
     <comp lib="0" loc="(6400,770)" name="Splitter">
       <a name="bit0" val="none"/>
-      <a name="bit1" val="4"/>
-      <a name="bit3" val="0"/>
+      <a name="bit1" val="none"/>
+      <a name="bit2" val="none"/>
+      <a name="bit3" val="none"/>
       <a name="bit4" val="none"/>
-      <a name="bit5" val="none"/>
-      <a name="bit6" val="none"/>
-      <a name="bit7" val="none"/>
+      <a name="bit5" val="4"/>
+      <a name="bit6" val="2"/>
+      <a name="bit7" val="0"/>
       <a name="facing" val="south"/>
       <a name="fanout" val="5"/>
       <a name="incoming" val="8"/>
@@ -2049,10 +2062,6 @@
       <a name="label" val="ALU_S"/>
       <a name="width" val="4"/>
     </comp>
-    <comp lib="0" loc="(6450,980)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="nALU_CARRY_IN0"/>
-    </comp>
     <comp lib="0" loc="(6460,3000)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="nSP_LOAD_HIGH"/>
@@ -2131,12 +2140,13 @@
     <comp lib="0" loc="(6550,840)" name="NoConnect"/>
     <comp lib="0" loc="(6550,920)" name="Splitter">
       <a name="appear" val="center"/>
-      <a name="bit0" val="2"/>
-      <a name="bit2" val="0"/>
+      <a name="bit0" val="none"/>
+      <a name="bit1" val="none"/>
+      <a name="bit2" val="none"/>
       <a name="bit3" val="none"/>
-      <a name="bit4" val="none"/>
-      <a name="bit5" val="none"/>
-      <a name="bit6" val="none"/>
+      <a name="bit4" val="2"/>
+      <a name="bit5" val="1"/>
+      <a name="bit6" val="0"/>
       <a name="bit7" val="none"/>
       <a name="facing" val="north"/>
       <a name="fanout" val="3"/>
@@ -2374,11 +2384,11 @@
     </comp>
     <comp lib="0" loc="(6680,940)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="ALU_B4"/>
+      <a name="label" val="ALU_B0"/>
     </comp>
     <comp lib="0" loc="(6680,970)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="ALU_A4"/>
+      <a name="label" val="ALU_A0"/>
     </comp>
     <comp lib="0" loc="(6700,2720)" name="Constant">
       <a name="facing" val="south"/>
@@ -2390,13 +2400,12 @@
     </comp>
     <comp lib="0" loc="(6700,800)" name="Splitter">
       <a name="bit0" val="none"/>
-      <a name="bit1" val="none"/>
-      <a name="bit2" val="none"/>
-      <a name="bit3" val="none"/>
+      <a name="bit1" val="4"/>
+      <a name="bit3" val="0"/>
       <a name="bit4" val="none"/>
-      <a name="bit5" val="4"/>
-      <a name="bit6" val="2"/>
-      <a name="bit7" val="0"/>
+      <a name="bit5" val="none"/>
+      <a name="bit6" val="none"/>
+      <a name="bit7" val="none"/>
       <a name="facing" val="south"/>
       <a name="fanout" val="5"/>
       <a name="incoming" val="8"/>
@@ -2413,13 +2422,12 @@
     </comp>
     <comp lib="0" loc="(6720,770)" name="Splitter">
       <a name="bit0" val="none"/>
-      <a name="bit1" val="none"/>
-      <a name="bit2" val="none"/>
-      <a name="bit3" val="none"/>
+      <a name="bit1" val="4"/>
+      <a name="bit3" val="0"/>
       <a name="bit4" val="none"/>
-      <a name="bit5" val="4"/>
-      <a name="bit6" val="2"/>
-      <a name="bit7" val="0"/>
+      <a name="bit5" val="none"/>
+      <a name="bit6" val="none"/>
+      <a name="bit7" val="none"/>
       <a name="facing" val="south"/>
       <a name="fanout" val="5"/>
       <a name="incoming" val="8"/>
@@ -2511,14 +2519,14 @@
       <a name="facing" val="south"/>
       <a name="label" val="CLK_2"/>
     </comp>
-    <comp lib="0" loc="(6770,950)" name="Splitter">
+    <comp lib="0" loc="(6770,920)" name="Splitter">
       <a name="appear" val="center"/>
       <a name="facing" val="north"/>
       <a name="fanout" val="4"/>
       <a name="incoming" val="4"/>
       <a name="spacing" val="2"/>
     </comp>
-    <comp lib="0" loc="(6770,950)" name="Tunnel">
+    <comp lib="0" loc="(6770,920)" name="Tunnel">
       <a name="facing" val="north"/>
       <a name="label" val="ALU_S"/>
       <a name="width" val="4"/>
@@ -2597,13 +2605,12 @@
     <comp lib="0" loc="(6870,840)" name="NoConnect"/>
     <comp lib="0" loc="(6870,920)" name="Splitter">
       <a name="appear" val="center"/>
-      <a name="bit0" val="none"/>
-      <a name="bit1" val="none"/>
-      <a name="bit2" val="none"/>
+      <a name="bit0" val="2"/>
+      <a name="bit2" val="0"/>
       <a name="bit3" val="none"/>
-      <a name="bit4" val="2"/>
-      <a name="bit5" val="1"/>
-      <a name="bit6" val="0"/>
+      <a name="bit4" val="none"/>
+      <a name="bit5" val="none"/>
+      <a name="bit6" val="none"/>
       <a name="bit7" val="none"/>
       <a name="facing" val="north"/>
       <a name="fanout" val="3"/>
@@ -2633,6 +2640,9 @@
     </comp>
     <comp lib="0" loc="(6890,3120)" name="Constant">
       <a name="facing" val="north"/>
+    </comp>
+    <comp lib="0" loc="(6890,970)" name="Tunnel">
+      <a name="label" val="nALU_CARRY_IN0"/>
     </comp>
     <comp lib="0" loc="(6910,2680)" name="Tunnel">
       <a name="facing" val="south"/>
@@ -3861,6 +3871,7 @@
     <comp lib="1" loc="(6810,660)" name="AND Gate"/>
     <comp lib="2" loc="(3980,970)" name="Multiplexer"/>
     <comp lib="2" loc="(4120,610)" name="Multiplexer"/>
+    <comp lib="6" loc="(2350,770)" name="LedBar"/>
     <comp lib="6" loc="(2580,850)" name="DipSwitch"/>
     <comp lib="6" loc="(2600,720)" name="LedBar">
       <a name="inputtype" val="row"/>
@@ -4121,10 +4132,10 @@
     <comp lib="9" loc="(1885,2050)" name="Text">
       <a name="text" val="WRITE 0"/>
     </comp>
-    <comp lib="9" loc="(2123,570)" name="Text">
+    <comp lib="9" loc="(2120,570)" name="Text">
       <a name="text" val="wire flags"/>
     </comp>
-    <comp lib="9" loc="(2138,510)" name="Text">
+    <comp lib="9" loc="(2135,510)" name="Text">
       <a name="text" val="TODO: pull up resistors on all OE 245 to avoid bus contention on startup"/>
     </comp>
     <comp lib="9" loc="(2605,1060)" name="Text">
@@ -5047,7 +5058,6 @@
     <wire from="(6450,560)" to="(6450,590)"/>
     <wire from="(6450,790)" to="(6450,820)"/>
     <wire from="(6450,820)" to="(6450,840)"/>
-    <wire from="(6450,980)" to="(6490,980)"/>
     <wire from="(6460,2810)" to="(6460,2850)"/>
     <wire from="(6460,2850)" to="(6510,2850)"/>
     <wire from="(6460,3000)" to="(6650,3000)"/>
@@ -5063,6 +5073,7 @@
     <wire from="(6490,2520)" to="(6660,2520)"/>
     <wire from="(6490,790)" to="(6490,840)"/>
     <wire from="(6490,900)" to="(6490,980)"/>
+    <wire from="(6490,980)" to="(6630,980)"/>
     <wire from="(6510,1330)" to="(6510,1370)"/>
     <wire from="(6510,1430)" to="(6510,1460)"/>
     <wire from="(6510,2450)" to="(6510,2500)"/>
@@ -5076,8 +5087,8 @@
     <wire from="(6530,2010)" to="(6530,2100)"/>
     <wire from="(6530,2780)" to="(6530,2830)"/>
     <wire from="(6530,2830)" to="(6800,2830)"/>
-    <wire from="(6530,830)" to="(6530,840)"/>
-    <wire from="(6530,830)" to="(6630,830)"/>
+    <wire from="(6530,690)" to="(6530,840)"/>
+    <wire from="(6530,690)" to="(6860,690)"/>
     <wire from="(6540,3140)" to="(6550,3140)"/>
     <wire from="(6550,1350)" to="(6550,1370)"/>
     <wire from="(6550,1350)" to="(6650,1350)"/>
@@ -5105,8 +5116,8 @@
     <wire from="(6630,2650)" to="(6630,2720)"/>
     <wire from="(6630,3120)" to="(6630,3130)"/>
     <wire from="(6630,3130)" to="(6630,3180)"/>
-    <wire from="(6630,830)" to="(6630,910)"/>
-    <wire from="(6630,910)" to="(6810,910)"/>
+    <wire from="(6630,750)" to="(6630,980)"/>
+    <wire from="(6630,750)" to="(6850,750)"/>
     <wire from="(6640,1360)" to="(6640,1460)"/>
     <wire from="(6640,1460)" to="(6660,1460)"/>
     <wire from="(6650,1350)" to="(6650,1450)"/>
@@ -5154,7 +5165,6 @@
     <wire from="(6730,520)" to="(6790,520)"/>
     <wire from="(6730,790)" to="(6730,820)"/>
     <wire from="(6730,820)" to="(6730,840)"/>
-    <wire from="(6730,900)" to="(6730,930)"/>
     <wire from="(6740,3120)" to="(6740,3130)"/>
     <wire from="(6740,410)" to="(6740,460)"/>
     <wire from="(6740,410)" to="(6870,410)"/>
@@ -5164,14 +5174,12 @@
     <wire from="(6740,680)" to="(6760,680)"/>
     <wire from="(6740,730)" to="(6890,730)"/>
     <wire from="(6750,820)" to="(6750,840)"/>
-    <wire from="(6750,900)" to="(6750,930)"/>
     <wire from="(6760,1890)" to="(6760,1950)"/>
     <wire from="(6760,3040)" to="(6760,3060)"/>
     <wire from="(6760,3120)" to="(6760,3130)"/>
     <wire from="(6770,500)" to="(6770,510)"/>
     <wire from="(6770,790)" to="(6770,820)"/>
     <wire from="(6770,820)" to="(6770,840)"/>
-    <wire from="(6770,900)" to="(6770,930)"/>
     <wire from="(6780,2330)" to="(6780,2390)"/>
     <wire from="(6780,2450)" to="(6780,2500)"/>
     <wire from="(6780,3060)" to="(6780,3070)"/>
@@ -5181,7 +5189,6 @@
     <wire from="(6790,380)" to="(6790,440)"/>
     <wire from="(6790,500)" to="(6790,520)"/>
     <wire from="(6790,820)" to="(6790,840)"/>
-    <wire from="(6790,900)" to="(6790,930)"/>
     <wire from="(6800,2290)" to="(6800,2390)"/>
     <wire from="(6800,2650)" to="(6800,2720)"/>
     <wire from="(6800,2780)" to="(6800,2830)"/>
@@ -5192,7 +5199,8 @@
     <wire from="(6810,520)" to="(6940,520)"/>
     <wire from="(6810,660)" to="(6860,660)"/>
     <wire from="(6810,790)" to="(6810,840)"/>
-    <wire from="(6810,900)" to="(6810,910)"/>
+    <wire from="(6810,900)" to="(6810,970)"/>
+    <wire from="(6810,970)" to="(6890,970)"/>
     <wire from="(6820,2620)" to="(6820,2720)"/>
     <wire from="(6820,3000)" to="(6820,3060)"/>
     <wire from="(6820,3120)" to="(6820,3130)"/>
@@ -5207,8 +5215,7 @@
     <wire from="(6850,2360)" to="(6890,2360)"/>
     <wire from="(6850,400)" to="(6850,440)"/>
     <wire from="(6850,500)" to="(6850,540)"/>
-    <wire from="(6850,690)" to="(6850,840)"/>
-    <wire from="(6850,690)" to="(6860,690)"/>
+    <wire from="(6850,750)" to="(6850,840)"/>
     <wire from="(6870,2690)" to="(6870,2720)"/>
     <wire from="(6870,2690)" to="(6910,2690)"/>
     <wire from="(6870,2980)" to="(6870,3100)"/>
@@ -9427,11 +9434,11 @@
       <a name="width" val="16"/>
     </comp>
     <comp lib="0" loc="(2670,790)" name="Tunnel">
-      <a name="label" val="FLAG_WRITE"/>
-    </comp>
-    <comp lib="0" loc="(2670,790)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="FLAG_BIN_EN"/>
+    </comp>
+    <comp lib="0" loc="(2670,790)" name="Tunnel">
+      <a name="label" val="FLAG_WRITE"/>
     </comp>
     <comp lib="0" loc="(2740,670)" name="Constant">
       <a name="facing" val="north"/>
@@ -13554,12 +13561,12 @@ e8 400 5*f 358 128 400 5*f 358
     </appear>
     <comp lib="0" loc="(1010,590)" name="NoConnect"/>
     <comp lib="0" loc="(300,420)" name="Tunnel">
-      <a name="label" val="D"/>
+      <a name="facing" val="east"/>
+      <a name="label" val="BIN"/>
       <a name="width" val="8"/>
     </comp>
     <comp lib="0" loc="(300,420)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="BIN"/>
+      <a name="label" val="D"/>
       <a name="width" val="8"/>
     </comp>
     <comp lib="0" loc="(310,310)" name="Pin">
@@ -14012,12 +14019,12 @@ e8 400 5*f 358 128 400 5*f 358
     </comp>
     <comp lib="0" loc="(1700,670)" name="NoConnect"/>
     <comp lib="0" loc="(200,610)" name="Tunnel">
-      <a name="facing" val="east"/>
-      <a name="label" val="AIN"/>
+      <a name="label" val="D"/>
       <a name="width" val="16"/>
     </comp>
     <comp lib="0" loc="(200,610)" name="Tunnel">
-      <a name="label" val="D"/>
+      <a name="facing" val="east"/>
+      <a name="label" val="AIN"/>
       <a name="width" val="16"/>
     </comp>
     <comp lib="0" loc="(210,650)" name="Pin">
@@ -18632,6 +18639,12 @@ d 29 9 29 29 2e 36 52
       <a name="label" val="Y1"/>
     </comp>
     <comp lib="0" loc="(1480,800)" name="Splitter">
+      <a name="appear" val="center"/>
+      <a name="facing" val="west"/>
+      <a name="fanout" val="7"/>
+      <a name="incoming" val="7"/>
+    </comp>
+    <comp lib="0" loc="(1480,800)" name="Splitter">
       <a name="appear" val="right"/>
       <a name="bit1" val="0"/>
       <a name="bit2" val="1"/>
@@ -18642,12 +18655,6 @@ d 29 9 29 29 2e 36 52
       <a name="fanout" val="3"/>
       <a name="incoming" val="7"/>
       <a name="spacing" val="3"/>
-    </comp>
-    <comp lib="0" loc="(1480,800)" name="Splitter">
-      <a name="appear" val="center"/>
-      <a name="facing" val="west"/>
-      <a name="fanout" val="7"/>
-      <a name="incoming" val="7"/>
     </comp>
     <comp lib="0" loc="(1490,2020)" name="Splitter">
       <a name="appear" val="right"/>

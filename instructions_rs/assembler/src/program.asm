@@ -1,4 +1,10 @@
-mv A, 67
+mv X, 1
+mv Y, 1
+loop:
+add X, Y
+mv A, X
+jmp loop, MAR
+halt
 
 ; ; TODO: make into test
 ; start:
