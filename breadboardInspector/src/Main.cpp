@@ -14,6 +14,7 @@ const int CLK_PIN = 27;
 const int HALT_PIN = 28;
 
 bool clock_state = false;
+int message_count = 0;
 
 void setClock(bool on) {
   // clock signal gets inverted
@@ -72,8 +73,11 @@ void processClockCycle() {
   uint16_t addr = read_addr();
   uint8_t bus = read_bus();
   bool halt = get_halt();
-  printf("clock: %d, addr: %d, bus: %d, halt:%d\r\n", clock_state, addr, bus,
-         halt);
+  // printf("clock: %d, addr: %d, bus: %d, halt:%d\r\n", clock_state, addr, bus,
+  //        halt);
+
+  printf("[%d,%d,%d,%d,%d]\r\n", message_count, clock_state, addr, bus, halt);
+  message_count++;
 }
 
 int main() {
@@ -114,6 +118,9 @@ int main() {
 
           processClockCycle();
         }
+      } else if (line[0] == 'I') {
+        // reset count
+        message_count = 0;
       }
     }
   }
