@@ -72,7 +72,8 @@ void processClockCycle() {
   uint16_t addr = read_addr();
   uint8_t bus = read_bus();
   bool halt = get_halt();
-  printf("addr: %d, bus: %d, halt:%d\r\n", addr, bus, halt);
+  printf("clock: %d, addr: %d, bus: %d, halt:%d\r\n", clock_state, addr, bus,
+         halt);
 }
 
 int main() {
