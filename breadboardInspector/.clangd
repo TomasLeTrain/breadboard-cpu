@@ -1,0 +1,13 @@
+CompileFlags:
+  Add: [
+    "--target=arm-none-eabi",
+    "-mcpu=cortex-m0plus",
+    "-mthumb",
+    "-isystem/nix/store/0zxrv1x51sy0d5m5vs1fciavma9ala28-gcc-arm-embedded-15.2.rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1",
+    "-isystem/nix/store/0zxrv1x51sy0d5m5vs1fciavma9ala28-gcc-arm-embedded-15.2.rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/arm-none-eabi/thumb/v7-a+simd/hard",
+    "-isystem/nix/store/0zxrv1x51sy0d5m5vs1fciavma9ala28-gcc-arm-embedded-15.2.rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include/c++/15.2.1/backward",
+    "-isystem/nix/store/0zxrv1x51sy0d5m5vs1fciavma9ala28-gcc-arm-embedded-15.2.rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include",
+    "-isystem/nix/store/0zxrv1x51sy0d5m5vs1fciavma9ala28-gcc-arm-embedded-15.2.rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/include-fixed",
+    "-isystem/nix/store/0zxrv1x51sy0d5m5vs1fciavma9ala28-gcc-arm-embedded-15.2.rel1/bin/../lib/gcc/arm-none-eabi/15.2.1/../../../../arm-none-eabi/include"
+  ]
+  Compiler: /nix/store/kfhjmd11ml2i4kpn57577k89ag4makaw-clang-21.1.8/bin/clang
