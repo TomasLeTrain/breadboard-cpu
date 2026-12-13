@@ -315,7 +315,10 @@ impl InstructionType {
             }
 
             // istr (no arguments)
-            InstructionType::Halt | InstructionType::Error | InstructionType::Nop | InstructionType::Breakpoint => vec![],
+            InstructionType::Halt
+            | InstructionType::Error
+            | InstructionType::Nop
+            | InstructionType::Breakpoint => vec![],
         }
     }
 
@@ -1019,7 +1022,7 @@ pub fn halt_instruction() -> Instruction {
         InstructionImpl::Simple(InstructionTemplate(halt)),
     )
 }
-pub fn breakpoint_instruction() -> Instruction{
+pub fn breakpoint_instruction() -> Instruction {
     // count up before halting, allows continuing program by resetting opcode registers and step counter
     let breakpoint = vec![[PcCnt, Halt].into()];
 
@@ -1283,44 +1286,30 @@ pub fn math_imm_instructions() -> Vec<(Instruction, MathIstrTypes)> {
     let math_imm = vec![
         [Reg0Bout, A.write, PC.cnt].into(),  // load Reg0 into A, pc cnt
         [MEM.bout, PC.addr, B.write].into(), // load imm into B
-        [
-            FAluBout,
-            FlagWriteAlu,
-            Reg0Write,
-            OutputFlagsSelector,
-            PC.cnt,
-        ]
-        .into(), // save f to Reg0, writes to flag reg
-        [Reset].into(), // must reset on separate instruction since it shares bits with flag write
+        [FAluBout, FlagWriteAlu, Reg0Write, OutputFlagsSelector].into(), // save f to Reg0, writes to flag reg
+        [PC.cnt, Reset].into(), // must reset on separate instruction since it shares bits with flag write
     ];
 
     // Reg0 = imm op Reg0
     let math_imm_reverse = vec![
         [Reg0Bout, B.write, PC.cnt].into(),  // load Reg0 into B, pc cnt
         [MEM.bout, PC.addr, A.write].into(), // load imm into A
-        [
-            FAluBout,
-            FlagWriteAlu,
-            Reg0Write,
-            OutputFlagsSelector,
-            PC.cnt,
-        ]
-        .into(), // save f to Reg0, writes to flag reg
-        [Reset].into(), // must reset on separate instruction since it shares bits with flag write
+        [FAluBout, FlagWriteAlu, Reg0Write, OutputFlagsSelector].into(), // save f to Reg0, writes to flag reg
+        [PC.cnt, Reset].into(), // must reset on separate instruction since it shares bits with flag write
     ];
 
     // edge cases where register gets loaded to itself
     // all other cases have good register overwrite order
     let math_imm_a = vec![
         [PC.cnt, MEM.bout, PC.addr, B.write].into(), // PC++ -> load imm into B
-        [FAluBout, FlagWriteAlu, A.write, OutputFlagsSelector, PC.cnt].into(), // save f to Reg0, writes to flag reg
-        [Reset].into(), // must reset on separate instruction since it shares bits with flag write
+        [FAluBout, FlagWriteAlu, A.write, OutputFlagsSelector].into(), // save f to Reg0, writes to flag reg
+        [PC.cnt, Reset].into(), // must reset on separate instruction since it shares bits with flag write
     ];
 
     let math_imm_b_reverse = vec![
         [PC.cnt, MEM.bout, PC.addr, A.write].into(), // PC++ -> load imm into A
-        [FAluBout, FlagWriteAlu, B.write, OutputFlagsSelector, PC.cnt].into(), // save f to B, writes to flag reg
-        [Reset].into(), // must reset on separate instruction since it shares bits with flag write
+        [FAluBout, FlagWriteAlu, B.write, OutputFlagsSelector].into(), // save f to B, writes to flag reg
+        [PC.cnt, Reset].into(), // must reset on separate instruction since it shares bits with flag write
     ];
 
     for math_type in MathIstrTypes::iterator().filter(|e| !matches!(e, MathIstrTypes::Not)) {
@@ -1354,6 +1343,19 @@ pub fn math_imm_instructions() -> Vec<(Instruction, MathIstrTypes)> {
                     } else if matches!(reg, Register::B) && imm_lhs {
                         replace_action(&mut current, B.write, Nop);
                     }
+                }
+
+                // Sp regs are async load, so bus cannot change at any point while loading
+                if matches!(reg, Register::SpLo | Register::SpHi)
+                    && math_type.as_action() != FlagDirect
+                {
+                    // push last again since we are extending by one instruction
+                    current.push(*current.last().unwrap());
+                    let len = current.len();
+                    // this becomes where the bus write happens
+                    current[len - 3] = [FAluBout, Reg0Write, OutputFlagsSelector].into();
+                    // this becomes where the flag update happens
+                    current[len - 2] = [FlagWriteAlu, OutputFlagsSelector].into();
                 }
 
                 reg.fill_reg0(&mut current);
@@ -1460,6 +1462,19 @@ pub fn math_reg_instructions() -> Vec<(Instruction, MathIstrTypes)> {
                     if matches!(reg0, Register::PcLo | Register::PcHi) {
                         // here we are writing to PC (since not cmp), so avoid pc.cnt
                         replace_action(&mut current, PC.cnt, Nop);
+                    }
+
+                    // Sp regs are async load, so bus cannot change at any point while loading
+                    if matches!(reg0, Register::SpLo | Register::SpHi)
+                        && math_type.as_action() != FlagDirect
+                    {
+                        // push last again since we are extending by one instruction
+                        current.push(*current.last().unwrap());
+                        let len = current.len();
+                        // this becomes where the bus write happens
+                        current[len - 3] = [FAluBout, Reg0Write, OutputFlagsSelector].into();
+                        // this becomes where the flag update happens
+                        current[len - 2] = [FlagWriteAlu, OutputFlagsSelector].into();
                     }
                 }
 

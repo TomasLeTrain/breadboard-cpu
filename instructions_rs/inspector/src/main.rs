@@ -220,7 +220,20 @@ fn main() {
 
         // run sim until halt or mismatch
         if buffer.starts_with('R') {
-            while inspector.step_clock() {}
+            let params: Vec<_> = buffer.split(' ').collect();
+            println!("DEBUG: {params:#?}");
+
+            if params.len() == 2
+                && let Ok(num_cycles) = params[1].trim().parse::<u32>()
+            {
+                for _ in 0..num_cycles {
+                    if !inspector.step_clock() {
+                        break;
+                    }
+                }
+            } else {
+                while inspector.step_clock() {}
+            }
         }
     }
 }

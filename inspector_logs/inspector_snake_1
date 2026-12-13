@@ -1,0 +1,313 @@
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 1, Addr: 3, PcCnt: 1
+raw_data: 22556
+DBG: FLAGS: Some(0)
+DBG: load 1c into OPCODE_LATCH1
+DBG: load 58 into OPCODE_LATCH2
+DBG: increment PC
+DBG: aout value Some(c6) from PC
+DBG: rom read: Some(ff) from c6
+sim matches - 261
+DBG: low to high clk
+DBG: load ff into high of MAR
+sim matches - 262
+DBG: high to low clk
+DBG: opcode_addr: 410a
+opcode: Step 2, Template Step 1, Ir: 137
+istr: Instruction {
+    istr_type: StoreWordRegImmAddr {
+        origin: SpHi,
+        scratch_addr_reg: Mar,
+    },
+    opcode: Some(
+        InstructionOpcode {
+            ir: 137,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "sw SpHi, imm16, MAR",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarHiWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarLoWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        AWrite,
+                        SpHiBout,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        MarAddr,
+                        ABout,
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 5,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 2, Addr: 3, PcCnt: 1
+raw_data: 22554
+DBG: FLAGS: Some(0)
+DBG: load 1a into OPCODE_LATCH1
+DBG: load 58 into OPCODE_LATCH2
+DBG: increment PC
+DBG: aout value Some(c7) from PC
+DBG: rom read: Some(e3) from c7
+sim matches - 263
+DBG: low to high clk
+DBG: load e3 into low of MAR
+sim matches - 264
+DBG: high to low clk
+DBG: opcode_addr: 410b
+opcode: Step 3, Template Step 2, Ir: 137
+istr: Instruction {
+    istr_type: StoreWordRegImmAddr {
+        origin: SpHi,
+        scratch_addr_reg: Mar,
+    },
+    opcode: Some(
+        InstructionOpcode {
+            ir: 137,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "sw SpHi, imm16, MAR",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarHiWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarLoWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        AWrite,
+                        SpHiBout,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        MarAddr,
+                        ABout,
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 5,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 1, Write: 8, Addr: 1
+raw_data: 2184
+DBG: FLAGS: Some(0)
+DBG: load 88 into OPCODE_LATCH1
+DBG: load 8 into OPCODE_LATCH2
+DBG: aout value Some(ffdc) from SP
+DBG: aout value Some(ffdc) from SP
+sim matches - 265
+DBG: low to high clk
+DBG: load ff into A
+sim matches - 266
+DBG: high to low clk
+DBG: opcode_addr: 4508
+opcode: Step 4, Template Step 3, Ir: 137
+istr: Instruction {
+    istr_type: StoreWordRegImmAddr {
+        origin: SpHi,
+        scratch_addr_reg: Mar,
+    },
+    opcode: Some(
+        InstructionOpcode {
+            ir: 137,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "sw SpHi, imm16, MAR",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarHiWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarLoWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        AWrite,
+                        SpHiBout,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        MarAddr,
+                        ABout,
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 5,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 10, Write: 5, Addr: 2, Misc: 2, PcCnt: 1
+raw_data: 28757
+DBG: FLAGS: Some(0)
+DBG: load 55 into OPCODE_LATCH1
+DBG: load 70 into OPCODE_LATCH2
+DBG: increment PC
+DBG: aout value Some(ffe3) from MAR
+DBG: bout Some(ff) from A
+sim matches - 267
+DBG: low to high clk
+DBG: writing ff at 7fe3 to ram
+DBG: reset STEP
+sim matches - 268
+DBG: high to low clk
+DBG: opcode_addr: 4108
+opcode: Step 0, Ir: Unknown
+istr: Instruction {
+    istr_type: StoreWordRegImmAddr {
+        origin: SpHi,
+        scratch_addr_reg: Mar,
+    },
+    opcode: Some(
+        InstructionOpcode {
+            ir: 137,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "sw SpHi, imm16, MAR",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarHiWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarLoWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        AWrite,
+                        SpHiBout,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        MarAddr,
+                        ABout,
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 5,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 7, Addr: 3
+raw_data: 6175
+DBG: FLAGS: Some(0)
+DBG: load 1f into OPCODE_LATCH1
+DBG: load 18 into OPCODE_LATCH2
+DBG: aout value Some(c8) from PC
+DBG: rom read: Some(b7) from c8
+sim matches - 269
+DBG: low to high clk
+DBG: load b7 into IR
+sim mismatch - sim: HardwareState {
+    clk_on: true,
+    bus: Some(
+        183,
+    ),
+    addr: Some(
+        200,
+    ),
+    halt: false,
+}, hardware: HardwareState {
+    clock_count: 270,
+    clock_on: false,
+    addr: 201,
+    bus: 196,
+    halt: false,
+}
+
+

@@ -1,0 +1,222 @@
+        addr: Mar,
+    },
+    opcode: Some(
+        InstructionOpcode {
+            ir: 143,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "jnz MAR",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MarHiBout,
+                        PcHiWrite,
+                        FlagNotZero,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        MarLoBout,
+                        PcLoWrite,
+                        FlagNotZero,
+                        Reset,
+                    ],
+                    size: 4,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 1, Write: 12, Addr: 2, FlagSelect: 3, PcCnt: 1
+raw_data: 22153
+DBG: FLAGS: Some(8)
+DBG: load 89 into OPCODE_LATCH1
+DBG: load 56 into OPCODE_LATCH2
+DBG: increment PC
+DBG: aout value Some(cf) from MAR
+DBG: aout value Some(cf) from MAR
+sim matches - 2725
+DBG: low to high clk
+DBG: load 0 into high of PC
+sim matches - 2726
+DBG: high to low clk
+DBG: opcode_addr: 1439a
+opcode: Step 2, Template Step 1, Ir: 143
+istr: Instruction {
+    istr_type: Jmp {
+        flag: NotZero,
+        addr: Mar,
+    },
+    opcode: Some(
+        InstructionOpcode {
+            ir: 143,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "jnz MAR",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MarHiBout,
+                        PcHiWrite,
+                        FlagNotZero,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        MarLoBout,
+                        PcLoWrite,
+                        FlagNotZero,
+                        Reset,
+                    ],
+                    size: 4,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 2, Write: 11, Addr: 2, Misc: 2, FlagSelect: 3
+raw_data: 13974
+DBG: FLAGS: Some(8)
+DBG: load 96 into OPCODE_LATCH1
+DBG: load 36 into OPCODE_LATCH2
+DBG: aout value Some(cf) from MAR
+DBG: aout value Some(cf) from MAR
+sim matches - 2727
+DBG: low to high clk
+DBG: load cf into low of PC
+DBG: reset STEP
+sim matches - 2728
+DBG: high to low clk
+DBG: opcode_addr: 14398
+opcode: Step 0, Ir: Unknown
+istr: Instruction {
+    istr_type: Jmp {
+        flag: NotZero,
+        addr: Mar,
+    },
+    opcode: Some(
+        InstructionOpcode {
+            ir: 143,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "jnz MAR",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MarHiBout,
+                        PcHiWrite,
+                        FlagNotZero,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        MarLoBout,
+                        PcLoWrite,
+                        FlagNotZero,
+                        Reset,
+                    ],
+                    size: 4,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 7, Addr: 3
+raw_data: 6175
+DBG: FLAGS: Some(8)
+DBG: load 1f into OPCODE_LATCH1
+DBG: load 18 into OPCODE_LATCH2
+DBG: aout value Some(cf) from PC
+DBG: rom read: Some(ee) from cf
+sim matches - 2729
+DBG: low to high clk
+DBG: load ee into IR
+sim matches - 2730
+DBG: high to low clk
+DBG: opcode_addr: 163d1
+opcode: Step 1, Template Step 0, Ir: 238
+istr: Instruction {
+    istr_type: VramWrite {
+        origin: Z,
+        addr: Sp,
+    },
+    opcode: Some(
+        InstructionOpcode {
+            ir: 238,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "sw_vram Z, SP",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        VramWrite,
+                        SpAddr,
+                        ZBout,
+                    ],
+                    size: 3,
+                },
+                StepTemplate {
+                    arr: [
+                        VramWrite,
+                        SpAddr,
+                        ZBout,
+                    ],
+                    size: 3,
+                },
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 2,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 5, Addr: 1, Misc: 3
+raw_data: 43048
+DBG: FLAGS: Some(8)
+DBG: load 28 into OPCODE_LATCH1
+DBG: load a8 into OPCODE_LATCH2
+DBG: aout value Some(101) from SP
+DBG: bout Some(c4) from Z
+sim mismatch - sim: HardwareState {
+    clk_on: false,
+    bus: Some(
+        196,
+    ),
+    addr: Some(
+        257,
+    ),
+    halt: false,
+}, hardware: HardwareState {
+    clock_count: 2731,
+    clock_on: false,
+    addr: 1,
+    bus: 196,
+    halt: false,
+}
+
