@@ -810,20 +810,20 @@ impl CpuState {
             // 1 - vram read
             // 2 - sp dec
             // 3 - sp inc
-            // 4 - y shift right
-            // 5 - y shift left
-            // 6 - x shift left
-            // 7 - x shift right
+            // 4 - y shift left
+            // 5 - y shift right
+            // 6 - x shift right
+            // 7 - x shift left
 
             match control_actions.get_flag_select() {
                 0 => self.vram_write(),
                 1 => (),
                 2 => self.sp.decrement(),
                 3 => self.sp.increment(),
-                4 => self.y.shift_right(),
-                5 => self.y.shift_left(),
-                6 => self.x.shift_left(),
-                7 => self.x.shift_right(),
+                4 => self.y.shift_left(),
+                5 => self.y.shift_right(),
+                6 => self.x.shift_right(),
+                7 => self.x.shift_left(),
                 _ => unreachable!(),
             }
         } else {

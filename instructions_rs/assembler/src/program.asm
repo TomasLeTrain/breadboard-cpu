@@ -176,7 +176,7 @@ start {
 			lda MAR, nop_loop
 			jnz Z, MAR
 		}
-	
+
 		lw A, pHALT, MAR
 		cmp A, 0
 		jeq skip_state_update, MAR
@@ -525,7 +525,7 @@ update_state {
 
 	; TODO: read is getting deleted so should be fine?
 	; inc SP
-	
+
 	collision_check_loop {
 		cmp SpLo, Z
 		jeq collision_check_loop_exit, MAR
@@ -604,7 +604,7 @@ update_screen {
 			; must write to 8 blocks most likely, loop?
 			; MAR = base_addr + 1
 			lda MAR, get_BASE_GAME_POSITION() + 1 + (1 << 14)
-			
+
 			; MAR += Sp
 			add MarLo, SpLo
 			adc MarHi, SpHi

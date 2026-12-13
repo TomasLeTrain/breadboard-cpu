@@ -61,10 +61,10 @@ use crate::{
 // 1 - vram read
 // 2 - sp dec
 // 3 - sp inc
-// 4 - y shift right
-// 5 - y shift left
-// 6 - x shift left
-// 7 - x shift right
+// 4 - y shift left
+// 5 - y shift right
+// 6 - x shift right
+// 7 - x shift left
 
 static ABUS_LOW: LazyLock<Output> = LazyLock::new(|| Output::from_bout(2));
 static ABUS_HIGH: LazyLock<Output> = LazyLock::new(|| Output::from_bout(1));
@@ -139,19 +139,19 @@ static ACTION_TO_OUTPUT_MAP: LazyLock<HashMap<Action, Output>> = LazyLock::new(|
             [*EXTRA_ACTIONS_EN, Output::from_flag_select(3)].into(),
         ),
         (
-            YShiftRight,
+            YShiftLeft,
             [*EXTRA_ACTIONS_EN, Output::from_flag_select(4)].into(),
         ),
         (
-            YShiftLeft,
+            YShiftRight,
             [*EXTRA_ACTIONS_EN, Output::from_flag_select(5)].into(),
         ),
         (
-            XShiftLeft,
+            XShiftRight,
             [*EXTRA_ACTIONS_EN, Output::from_flag_select(6)].into(),
         ),
         (
-            XShiftRight,
+            XShiftLeft,
             [*EXTRA_ACTIONS_EN, Output::from_flag_select(7)].into(),
         ),
         // TODO: flags

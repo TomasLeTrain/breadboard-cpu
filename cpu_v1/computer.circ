@@ -46,7 +46,9 @@
     </tool>
     <tool lib="9" name="Text Tool"/>
     <sep/>
-    <tool lib="0" name="Pin"/>
+    <tool lib="0" name="Pin">
+      <a name="facing" val="west"/>
+    </tool>
     <tool lib="0" name="Pin">
       <a name="facing" val="west"/>
       <a name="type" val="output"/>
@@ -83,6 +85,7 @@
       <circ-port dir="in" pin="4100,630" x="270" y="140"/>
       <circ-port dir="in" pin="4410,1290" x="260" y="60"/>
       <circ-port dir="in" pin="4410,1340" x="260" y="120"/>
+      <circ-port dir="in" pin="5970,3320" x="260" y="170"/>
       <circ-port dir="in" pin="7310,900" x="60" y="210"/>
       <circ-port dir="in" pin="7700,2000" x="260" y="110"/>
     </appear>
@@ -1578,6 +1581,10 @@
     <comp lib="0" loc="(5970,3010)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="SP_CNT"/>
+    </comp>
+    <comp lib="0" loc="(5970,3320)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="facing" val="west"/>
     </comp>
     <comp lib="0" loc="(5970,520)" name="Constant">
       <a name="facing" val="north"/>
@@ -3751,19 +3758,19 @@
     </comp>
     <comp lib="0" loc="(780,2250)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="nX_SHIFT_RIGHT"/>
+      <a name="label" val="nX_SHIFT_LEFT"/>
     </comp>
     <comp lib="0" loc="(780,2280)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="nX_SHIFT_LEFT"/>
+      <a name="label" val="nX_SHIFT_RIGHT"/>
     </comp>
     <comp lib="0" loc="(780,2310)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="nY_SHIFT_LEFT"/>
+      <a name="label" val="nY_SHIFT_RIGHT"/>
     </comp>
     <comp lib="0" loc="(780,2340)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="nY_SHIFT_RIGHT"/>
+      <a name="label" val="nY_SHIFT_LEFT"/>
     </comp>
     <comp lib="0" loc="(780,2370)" name="Tunnel">
       <a name="facing" val="east"/>
@@ -4883,7 +4890,7 @@
     <wire from="(5930,2960)" to="(5960,2960)"/>
     <wire from="(5940,1890)" to="(6000,1890)"/>
     <wire from="(5940,2910)" to="(5940,2930)"/>
-    <wire from="(5940,3320)" to="(5970,3320)"/>
+    <wire from="(5940,3320)" to="(5960,3320)"/>
     <wire from="(5940,3370)" to="(6030,3370)"/>
     <wire from="(5950,1860)" to="(6040,1860)"/>
     <wire from="(5950,1930)" to="(6020,1930)"/>
