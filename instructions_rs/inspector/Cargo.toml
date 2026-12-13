@@ -5,3 +5,5 @@ edition = "2024"
 
 [dependencies]
 serial2 = "0.2.40"
+sim = { path = "../sim" }
+assembler = { path = "../assembler" }

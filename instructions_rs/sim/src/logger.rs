@@ -1,8 +1,7 @@
-use core::fmt::{self, Display};
+use core::fmt::Display;
 
 #[derive(PartialEq, Eq)]
 pub enum EntryCategory {
-    HardwareUpdate,
     Debug,
     Fatal,
 }
@@ -10,46 +9,58 @@ pub enum EntryCategory {
 impl Display for EntryCategory {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            EntryCategory::HardwareUpdate => write!(f, "HWD"),
             EntryCategory::Debug => write!(f, "DBG"),
             EntryCategory::Fatal => write!(f, "FTL"),
         }
     }
 }
 
-pub struct LoggerEntry {
-    category: EntryCategory,
-    message: String,
+#[derive(Debug)]
+pub struct HardwareState {
+    pub clk_on: bool,
+    pub bus: Option<u8>,
+    pub addr: Option<u16>,
+    pub halt: bool,
 }
 
-impl LoggerEntry {
-    pub fn new(category: EntryCategory, message: String) -> Self {
-        Self { category, message }
+impl HardwareState {
+    pub fn new(clk_on: bool, bus: Option<u8>, addr: Option<u16>, halt: bool) -> Self {
+        Self { clk_on, bus, addr, halt }
     }
 }
 
 pub struct Logger {
-    entries: Vec<LoggerEntry>,
+    hardware_entries: Vec<HardwareState>,
+    entries: Vec<EntryCategory>,
     kept_categories: Vec<EntryCategory>,
 }
 
 impl Logger {
     pub fn new(kept_categories: Vec<EntryCategory>) -> Self {
         Self {
+            hardware_entries: Vec::new(),
             entries: Vec::new(),
             kept_categories,
         }
     }
 
-    pub fn add_entry(&mut self, entry: LoggerEntry) {
+    pub fn add_entry(&mut self, category: EntryCategory, message: String) {
         if self
             .kept_categories
             .iter()
-            .find(|e| **e == entry.category)
+            .find(|e| **e == category)
             .is_some()
         {
-            println!("{}: {}", entry.category, entry.message.as_str());
-            self.entries.push(entry);
+            println!("{category}: {message}");
+            self.entries.push(category);
         }
+    }
+
+    pub fn add_hardware_entry(&mut self, entry: HardwareState) {
+        self.hardware_entries.push(entry);
+    }
+
+    pub fn get_hardware_entries(&self) -> &Vec<HardwareState> {
+        &self.hardware_entries
     }
 }

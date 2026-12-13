@@ -62,19 +62,19 @@ uint8_t read_bus() {
   return res;
 }
 
-bool get_halt() { return gpio_get(HALT_PIN); }
+bool get_halt() { return !gpio_get(HALT_PIN); }
 
+// performs a whole clock cycle to make global clock do a half clock
 void processClockCycle() {
+  // should be able to wait for 500 ns and values should be updated
   toggleClock();
-
-  // should be able to wait for 500 and values should be updated
+  sleep_ns_500();
+  toggleClock();
   sleep_ns_500();
 
   uint16_t addr = read_addr();
   uint8_t bus = read_bus();
   bool halt = get_halt();
-  // printf("clock: %d, addr: %d, bus: %d, halt:%d\r\n", clock_state, addr, bus,
-  //        halt);
 
   printf("[%d,%d,%d,%d,%d]\r\n", message_count, clock_state, addr, bus, halt);
   message_count++;
@@ -107,6 +107,7 @@ int main() {
       const char *line = readLine();
 
       if (line[0] == 'C') {
+        // since this is raw clock input, double to match sim behavior
         processClockCycle();
       } else if (line[0] == 'R') {
         // toggle until any user input

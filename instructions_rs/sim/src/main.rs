@@ -36,13 +36,11 @@ fn main() {
     // }
     #[cfg(debug_assertions)]
     let logger = Rc::new(RefCell::new(Logger::new(vec![
-        EntryCategory::HardwareUpdate,
         EntryCategory::Debug,
         EntryCategory::Fatal,
     ])));
     #[cfg(not(debug_assertions))]
     let logger = Rc::new(RefCell::new(Logger::new(vec![
-        // EntryCategory::HardwareUpdate,
         // EntryCategory::Debug,
         // EntryCategory::Fatal,
     ])));

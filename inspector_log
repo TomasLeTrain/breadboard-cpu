@@ -1,0 +1,498 @@
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarLoWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        MarAddr,
+                        AWrite,
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 5,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 8, Addr: 2, Misc: 2, PcCnt: 1
+raw_data: 28824
+DBG: FLAGS: Some(2)
+DBG: load 98 into OPCODE_LATCH1
+DBG: load 70 into OPCODE_LATCH2
+DBG: increment PC
+DBG: aout value Some(8048) from MAR
+DBG: ram read Some(a) from 48
+sim matches - 1307
+DBG: low to high clk
+DBG: load a into A
+DBG: reset STEP
+sim matches - 1308
+DBG: high to low clk
+DBG: opcode_addr: 8140
+opcode: Step 0, Ir: Unknown
+istr: Instruction {
+    istr_type: LoadWordRegImmAddr {
+        dest: A,
+        scratch_addr_reg: Mar,
+    },
+    opcode: Some(
+        InstructionOpcode {
+            ir: 72,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "lw A, imm16, MAR",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarHiWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        MemRead,
+                        PcAddr,
+                        MarLoWrite,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        MarAddr,
+                        AWrite,
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 5,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 7, Addr: 3
+raw_data: 6175
+DBG: FLAGS: Some(2)
+DBG: load 1f into OPCODE_LATCH1
+DBG: load 18 into OPCODE_LATCH2
+DBG: aout value Some(b8) from PC
+DBG: rom read: Some(bf) from b8
+sim matches - 1309
+DBG: low to high clk
+DBG: load bf into IR
+sim matches - 1310
+DBG: high to low clk
+DBG: opcode_addr: e339
+opcode: Step 1, Template Step 0, Ir: 191
+istr: Instruction {
+    istr_type: PushReg(
+        A,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 191,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "push A",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        SpDec,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        SpAddr,
+                        ABout,
+                        Reset,
+                    ],
+                    size: 4,
+                },
+            ],
+        ),
+    ),
+}
+output: Misc: 3, FlagSelect: 2, PcCnt: 1
+raw_data: 57856
+DBG: FLAGS: Some(2)
+DBG: load 0 into OPCODE_LATCH1
+DBG: load e2 into OPCODE_LATCH2
+DBG: increment PC
+sim matches - 1311
+DBG: low to high clk
+DBG: decrement SP
+sim matches - 1312
+DBG: high to low clk
+DBG: opcode_addr: e33a
+opcode: Step 2, Template Step 1, Ir: 191
+istr: Instruction {
+    istr_type: PushReg(
+        A,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 191,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "push A",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        SpDec,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        SpAddr,
+                        ABout,
+                        Reset,
+                    ],
+                    size: 4,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 10, Write: 5, Addr: 1, Misc: 2
+raw_data: 10325
+DBG: FLAGS: Some(2)
+DBG: load 55 into OPCODE_LATCH1
+DBG: load 28 into OPCODE_LATCH2
+DBG: aout value Some(ffd8) from SP
+DBG: bout Some(a) from A
+sim matches - 1313
+DBG: low to high clk
+DBG: writing a at 7fd8 to ram
+DBG: reset STEP
+sim matches - 1314
+DBG: high to low clk
+DBG: opcode_addr: e338
+opcode: Step 0, Ir: Unknown
+istr: Instruction {
+    istr_type: PushReg(
+        A,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 191,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "push A",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        SpDec,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        SpAddr,
+                        ABout,
+                        Reset,
+                    ],
+                    size: 4,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 7, Addr: 3
+raw_data: 6175
+DBG: FLAGS: Some(2)
+DBG: load 1f into OPCODE_LATCH1
+DBG: load 18 into OPCODE_LATCH2
+DBG: aout value Some(b9) from PC
+DBG: rom read: Some(cc) from b9
+sim matches - 1315
+DBG: low to high clk
+DBG: load cc into IR
+sim matches - 1316
+DBG: high to low clk
+DBG: opcode_addr: c151
+opcode: Step 1, Template Step 0, Ir: 204
+istr: Instruction {
+    istr_type: PushByte,
+    opcode: Some(
+        InstructionOpcode {
+            ir: 204,
+            ir2: None,
+        },
+    ),
+    overrides: [
+        A,
+    ],
+    name: "push imm8",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        SpDec,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        PcAddr,
+                        AWrite,
+                    ],
+                    size: 3,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        SpAddr,
+                        ABout,
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 5,
+                },
+            ],
+        ),
+    ),
+}
+output: Misc: 3, FlagSelect: 2, PcCnt: 1
+raw_data: 57856
+DBG: FLAGS: Some(2)
+DBG: load 0 into OPCODE_LATCH1
+DBG: load e2 into OPCODE_LATCH2
+DBG: increment PC
+sim matches - 1317
+DBG: low to high clk
+DBG: decrement SP
+sim matches - 1318
+DBG: high to low clk
+DBG: opcode_addr: c152
+opcode: Step 2, Template Step 1, Ir: 204
+istr: Instruction {
+    istr_type: PushByte,
+    opcode: Some(
+        InstructionOpcode {
+            ir: 204,
+            ir2: None,
+        },
+    ),
+    overrides: [
+        A,
+    ],
+    name: "push imm8",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        SpDec,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        PcAddr,
+                        AWrite,
+                    ],
+                    size: 3,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        SpAddr,
+                        ABout,
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 5,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 8, Addr: 3
+raw_data: 6296
+DBG: FLAGS: Some(2)
+DBG: load 98 into OPCODE_LATCH1
+DBG: load 18 into OPCODE_LATCH2
+DBG: aout value Some(ba) from PC
+DBG: rom read: Some(ff) from ba
+sim matches - 1319
+DBG: low to high clk
+DBG: load ff into A
+sim matches - 1320
+DBG: high to low clk
+DBG: opcode_addr: c153
+opcode: Step 3, Template Step 2, Ir: 204
+istr: Instruction {
+    istr_type: PushByte,
+    opcode: Some(
+        InstructionOpcode {
+            ir: 204,
+            ir2: None,
+        },
+    ),
+    overrides: [
+        A,
+    ],
+    name: "push imm8",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        SpDec,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        PcAddr,
+                        AWrite,
+                    ],
+                    size: 3,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        SpAddr,
+                        ABout,
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 5,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 10, Write: 5, Addr: 1, Misc: 2, PcCnt: 1
+raw_data: 26709
+DBG: FLAGS: Some(2)
+DBG: load 55 into OPCODE_LATCH1
+DBG: load 68 into OPCODE_LATCH2
+DBG: increment PC
+DBG: aout value Some(ffd7) from SP
+DBG: bout Some(ff) from A
+sim matches - 1321
+DBG: low to high clk
+DBG: writing ff at 7fd7 to ram
+DBG: reset STEP
+sim matches - 1322
+DBG: high to low clk
+DBG: opcode_addr: c150
+opcode: Step 0, Ir: Unknown
+istr: Instruction {
+    istr_type: PushByte,
+    opcode: Some(
+        InstructionOpcode {
+            ir: 204,
+            ir2: None,
+        },
+    ),
+    overrides: [
+        A,
+    ],
+    name: "push imm8",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        PcCnt,
+                        SpDec,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        PcAddr,
+                        AWrite,
+                    ],
+                    size: 3,
+                },
+                StepTemplate {
+                    arr: [
+                        MemWrite,
+                        SpAddr,
+                        ABout,
+                        PcCnt,
+                        Reset,
+                    ],
+                    size: 5,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 7, Addr: 3
+raw_data: 6175
+DBG: FLAGS: Some(2)
+DBG: load 1f into OPCODE_LATCH1
+DBG: load 18 into OPCODE_LATCH2
+DBG: aout value Some(bb) from PC
+DBG: rom read: Some(cc) from bb
+sim matches - 1323
+DBG: low to high clk
+DBG: load cc into IR
+sim mismatch - sim: HardwareState {
+    clk_on: true,
+    bus: Some(
+        204,
+    ),
+    addr: Some(
+        187,
+    ),
+    halt: false,
+}, hardware: HardwareState {
+    clock_count: 1324,
+    clock_on: false,
+    addr: 0,
+    bus: 0,
+    halt: false,
+}
+
+

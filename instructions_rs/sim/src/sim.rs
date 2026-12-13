@@ -11,9 +11,7 @@ use opcode_gen::{
     opcode::Opcode, output::Output,
 };
 
-use crate::{EntryCategory, VideoState, logger::Logger};
-
-use crate::logger::LoggerEntry;
+use crate::{EntryCategory, HardwareState, VideoState, logger::Logger};
 
 enum AluOp {
     Addition, // carry decided independently
@@ -217,48 +215,46 @@ impl AddressRegister {
     }
 
     fn load_high(&mut self, val: u8) {
-        self.logger.borrow_mut().add_entry(LoggerEntry::new(
+        self.logger.borrow_mut().add_entry(
             EntryCategory::Debug,
             format!("load {val:x} into high of {}", self.name),
-        ));
+        );
         let new_val = (self.state.unwrap() & 0xff) | ((val as u16) << 8);
         self.state = Some(new_val);
     }
 
     fn load_low(&mut self, val: u8) {
-        self.logger.borrow_mut().add_entry(LoggerEntry::new(
+        self.logger.borrow_mut().add_entry(
             EntryCategory::Debug,
             format!("load {val:x} into low of {}", self.name),
-        ));
+        );
         let new_val = (self.state.unwrap() & !0xff) | (val as u16);
         self.state = Some(new_val);
     }
 
     fn increment(&mut self) {
-        self.logger.borrow_mut().add_entry(LoggerEntry::new(
-            EntryCategory::Debug,
-            format!("increment {}", self.name),
-        ));
+        self.logger
+            .borrow_mut()
+            .add_entry(EntryCategory::Debug, format!("increment {}", self.name));
         if let Some(e) = &mut self.state {
             *e += 1
         }
     }
 
     fn decrement(&mut self) {
-        self.logger.borrow_mut().add_entry(LoggerEntry::new(
-            EntryCategory::Debug,
-            format!("decrement {}", self.name),
-        ));
+        self.logger
+            .borrow_mut()
+            .add_entry(EntryCategory::Debug, format!("decrement {}", self.name));
         if let Some(e) = &mut self.state {
             *e -= 1
         }
     }
 
     fn aout(&self) -> Option<u16> {
-        self.logger.borrow_mut().add_entry(LoggerEntry::new(
+        self.logger.borrow_mut().add_entry(
             EntryCategory::Debug,
             format!("aout value {:x?} from {}", self.state, self.name),
-        ));
+        );
         self.state
     }
 
@@ -274,26 +270,25 @@ pub trait DataRegister {
     fn logger(&self) -> &Rc<RefCell<Logger>>;
 
     fn load(&mut self, val: u8) {
-        self.logger().borrow_mut().add_entry(LoggerEntry::new(
+        self.logger().borrow_mut().add_entry(
             EntryCategory::Debug,
             format!("load {val:x} into {}", self.name()),
-        ));
+        );
         *self.state_as_mut() = Some(val);
     }
 
     fn bout(&self) -> Option<u8> {
-        self.logger().borrow_mut().add_entry(LoggerEntry::new(
+        self.logger().borrow_mut().add_entry(
             EntryCategory::Debug,
             format!("bout {:x?} from {}", self.state(), self.name()),
-        ));
+        );
         self.state()
     }
 
     fn reset(&mut self) {
-        self.logger().borrow_mut().add_entry(LoggerEntry::new(
-            EntryCategory::Debug,
-            format!("reset {}", self.name()),
-        ));
+        self.logger()
+            .borrow_mut()
+            .add_entry(EntryCategory::Debug, format!("reset {}", self.name()));
         *self.state_as_mut() = Some(0);
     }
 }
@@ -436,10 +431,10 @@ impl Ram {
     }
 
     fn write(&mut self, addr: u16, val: u8) {
-        self.logger.borrow_mut().add_entry(LoggerEntry::new(
+        self.logger.borrow_mut().add_entry(
             EntryCategory::Debug,
             format!("writing {val:x} at {addr:x} to ram"),
-        ));
+        );
         self.state[addr as usize] = Some(val);
     }
 
@@ -587,20 +582,20 @@ impl CpuState {
         if addr & 1 << 15 != 0 {
             // ram
             let data = self.data_ram.read(masked_addr);
-            self.logger.borrow_mut().add_entry(LoggerEntry::new(
+            self.logger.borrow_mut().add_entry(
                 EntryCategory::Debug,
                 format!("ram read {data:x?} from {masked_addr:x}"),
-            ));
+            );
             data
         } else {
             // rom
             let data = self
                 .data_rom
                 .read(assembler::asm_to_rom_addr(masked_addr as u32));
-            self.logger.borrow_mut().add_entry(LoggerEntry::new(
+            self.logger.borrow_mut().add_entry(
                 EntryCategory::Debug,
                 format!("rom read: {data:x?} from {masked_addr:x}"),
-            ));
+            );
             data
         }
     }
@@ -876,36 +871,37 @@ impl CpuState {
         if self.clk {
             // low->high clock right now
             // perform whatever op
-            self.logger.borrow_mut().add_entry(LoggerEntry::new(
-                EntryCategory::Debug,
-                format!("low to high clk"),
-            ));
+            self.logger
+                .borrow_mut()
+                .add_entry(EntryCategory::Debug, "low to high clk".to_string());
             self.perform_mutable_actions();
         } else {
             // high->low clock right now
             // clock in rom
-            self.logger.borrow_mut().add_entry(LoggerEntry::new(
-                EntryCategory::Debug,
-                format!("high to low clk"),
-            ));
+            self.logger
+                .borrow_mut()
+                .add_entry(EntryCategory::Debug, "high to low clk".to_string());
 
             let opcode_addr = self.get_opcode_addr();
-            self.logger.borrow_mut().add_entry(LoggerEntry::new(
+            self.logger.borrow_mut().add_entry(
                 EntryCategory::Debug,
                 format!("opcode_addr: {opcode_addr:x}"),
-            ));
+            );
 
-            // diagnostic_from_addr(opcode_addr, &self.istr_set);
+            diagnostic_from_addr(opcode_addr, &self.istr_set);
+            self.logger
+                .borrow_mut()
+                .add_entry(EntryCategory::Debug, format!("FLAGS: {:?}",self.flags.state));
 
             self.opcode_latch0
                 .load(self.opcode_rom0.read(opcode_addr).unwrap());
             self.opcode_latch1
                 .load(self.opcode_rom1.read(opcode_addr).unwrap());
 
-            // self.logger.borrow_mut().add_entry(LoggerEntry::new(EntryCategory::Debug,format!("latched opcode stuff")));
+            // self.logger.borrow_mut().add_entry(EntryCategory::Debug,format!("latched opcode stuff")));
 
             let control_actions = self.get_opcode_output();
-            // self.logger.borrow_mut().add_entry(LoggerEntry::new(EntryCategory::Debug,format!("control actions {:?}", control_actions.get_printable_data())));
+            // self.logger.borrow_mut().add_entry(EntryCategory::Debug,format!("control actions {:?}", control_actions.get_printable_data())));
 
             self.alu.update(
                 opcode_addr,
@@ -927,6 +923,15 @@ impl CpuState {
             self.addr_val = self.addr_value();
             self.bus_val = self.bout_value();
         }
+
+        self.logger
+            .borrow_mut()
+            .add_hardware_entry(HardwareState::new(
+                self.clk,
+                self.bus_val,
+                self.addr_val,
+                self.is_halt(),
+            ));
     }
 
     pub fn reset(&mut self) {

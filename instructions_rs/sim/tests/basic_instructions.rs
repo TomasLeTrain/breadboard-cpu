@@ -34,7 +34,6 @@ use sim::*;
 
 fn run_program(source: String) -> Result<CpuState, String> {
     let logger = Rc::new(RefCell::new(Logger::new(vec![
-        EntryCategory::HardwareUpdate,
         EntryCategory::Debug,
         EntryCategory::Fatal,
     ])));
