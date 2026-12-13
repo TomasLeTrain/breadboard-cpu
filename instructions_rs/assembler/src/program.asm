@@ -223,99 +223,100 @@ clear_screen {
 	; sp ptr gets used as general pointer here, must save beforehand
 	save_stack_ptr()
 
-	fn clear_2_pixels(){
-		return {
-			sw_vram Z, SP
-			inc SP
-			sw_vram Z, SP
-			inc SP
-		}
-	}
-
-	fn clear_10_pixels(){
-		return {
-			clear_2_pixels()
-			clear_2_pixels()
-			clear_2_pixels()
-			clear_2_pixels()
-			clear_2_pixels()
-		}
-	}
-
-	; clears 240 * 40 pixels with given value, at given addr
-	fn clear_range_vram(clear_val: u8, start_addr: Address, num_lines: u8){
-		return {
-			; value that gets loaded as character everywhere
-			mv Z, clear_val
-
-			mv Y, num_lines
-
-			lda SP, start_addr+1
-
-			; addr = (x + 1) | (y << 6)
-
-			y_loop {
-				; clear line
-				; TODO: make the number of cleared pixels adjustable
-				clear_10_pixels()
-				clear_10_pixels()
-				clear_10_pixels()
-				clear_10_pixels()
-
-				; must add offset to SP to get to next line
-				add SpLo, ((1<<6) + 1) - (40+1)
-				adc SpHi, 0
-
-				sub Y, 1
-				lda MAR, y_loop
-				jnz MAR
-			}
-		}
-	}
-
-	fn clear_range_vram_16x(clear_val: u8, start_addr: Address, num_lines: u8){
-		return {
-			; value that gets loaded as character everywhere
-			mv Z, clear_val
-
-			mv Y, num_lines
-
-			lda SP, start_addr+1
-
-			y_loop {
-				; clear line
-				; TODO: make the number of cleared pixels adjustable
-				clear_2_pixels()
-				clear_2_pixels()
-				clear_2_pixels()
-				clear_2_pixels()
-				clear_2_pixels()
-				clear_2_pixels()
-				clear_2_pixels()
-				clear_2_pixels()
-
-				; must add offset to SP to get to next line
-				add SpLo, ((1<<6) + 1) - (16+1)
-				adc SpHi, 0
-
-				sub Y, 1
-				lda MAR, y_loop
-				jnz MAR
-			}
-		}
-	}
-
-	; clear all colors
-	clear_range_vram(background_color, 0, 240)
-	; clear all characters
-	clear_range_vram(0b00000000, 1 << 14, 240)
-
-	; make valid snake positions a different color
-	clear_range_vram_16x(main_color, get_BASE_GAME_POSITION(), 8 * 16 - 1)
+	; fn clear_2_pixels(){
+	; 	return {
+	; 		sw_vram Z, SP
+	; 		inc SP
+	; 		sw_vram Z, SP
+	; 		inc SP
+	; 	}
+	; }
+	;
+	; fn clear_10_pixels(){
+	; 	return {
+	; 		clear_2_pixels()
+	; 		clear_2_pixels()
+	; 		clear_2_pixels()
+	; 		clear_2_pixels()
+	; 		clear_2_pixels()
+	; 	}
+	; }
+	;
+	; ; clears 240 * 40 pixels with given value, at given addr
+	; fn clear_range_vram(clear_val: u8, start_addr: Address, num_lines: u8){
+	; 	return {
+	; 		; value that gets loaded as character everywhere
+	; 		mv Z, clear_val
+	;
+	; 		mv Y, num_lines
+	;
+	; 		lda SP, start_addr+1
+	;
+	; 		; addr = (x + 1) | (y << 6)
+	;
+	; 		y_loop {
+	; 			; clear line
+	; 			; TODO: make the number of cleared pixels adjustable
+	; 			clear_10_pixels()
+	; 			clear_10_pixels()
+	; 			clear_10_pixels()
+	; 			clear_10_pixels()
+	;
+	; 			; must add offset to SP to get to next line
+	; 			add SpLo, ((1<<6) + 1) - (40+1)
+	; 			adc SpHi, 0
+	;
+	; 			sub Y, 1
+	; 			lda MAR, y_loop
+	; 			jnz MAR
+	; 		}
+	; 	}
+	; }
+	;
+	; fn clear_range_vram_16x(clear_val: u8, start_addr: Address, num_lines: u8){
+	; 	return {
+	; 		; value that gets loaded as character everywhere
+	; 		mv Z, clear_val
+	;
+	; 		mv Y, num_lines
+	;
+	; 		lda SP, start_addr+1
+	;
+	; 		y_loop {
+	; 			; clear line
+	; 			; TODO: make the number of cleared pixels adjustable
+	; 			clear_2_pixels()
+	; 			clear_2_pixels()
+	; 			clear_2_pixels()
+	; 			clear_2_pixels()
+	; 			clear_2_pixels()
+	; 			clear_2_pixels()
+	; 			clear_2_pixels()
+	; 			clear_2_pixels()
+	;
+	; 			; must add offset to SP to get to next line
+	; 			add SpLo, ((1<<6) + 1) - (16+1)
+	; 			adc SpHi, 0
+	;
+	; 			sub Y, 1
+	; 			lda MAR, y_loop
+	; 			jnz MAR
+	; 		}
+	; 	}
+	; }
+	;
+	; ; clear all colors
+	; clear_range_vram(background_color, 0, 240)
+	; ; clear all characters
+	; clear_range_vram(0b00000000, 1 << 14, 240)
+	;
+	; ; make valid snake positions a different color
+	; clear_range_vram_16x(main_color, get_BASE_GAME_POSITION(), 8 * 16 - 1)
 
 	; get stack pointer back
 	load_stack_ptr()
 
+	; MARK: failing here
 	; return
 	pop MAR
 	jmp MAR

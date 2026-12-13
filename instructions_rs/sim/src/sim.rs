@@ -252,7 +252,7 @@ impl AddressRegister {
 
     fn aout(&self) -> Option<u16> {
         self.logger.borrow_mut().add_entry(
-            EntryCategory::Debug,
+            EntryCategory::Aout,
             format!("aout value {:x?} from {}", self.state, self.name),
         );
         self.state
@@ -432,7 +432,7 @@ impl Ram {
 
     fn write(&mut self, addr: u16, val: u8) {
         self.logger.borrow_mut().add_entry(
-            EntryCategory::Debug,
+            EntryCategory::Ram,
             format!("writing {val:x} at {addr:x} to ram"),
         );
         self.state[addr as usize] = Some(val);
@@ -583,7 +583,7 @@ impl CpuState {
             // ram
             let data = self.data_ram.read(masked_addr);
             self.logger.borrow_mut().add_entry(
-                EntryCategory::Debug,
+                EntryCategory::Ram,
                 format!("ram read {data:x?} from {masked_addr:x}"),
             );
             data
@@ -882,15 +882,16 @@ impl CpuState {
                 .add_entry(EntryCategory::Debug, "high to low clk".to_string());
 
             let opcode_addr = self.get_opcode_addr();
-            self.logger.borrow_mut().add_entry(
-                EntryCategory::Debug,
-                format!("opcode_addr: {opcode_addr:x}"),
-            );
+            // self.logger.borrow_mut().add_entry(
+            //     EntryCategory::Debug,
+            //     format!("opcode_addr: {opcode_addr:x}"),
+            // );
 
             diagnostic_from_addr(opcode_addr, &self.istr_set);
-            self.logger
-                .borrow_mut()
-                .add_entry(EntryCategory::Debug, format!("FLAGS: {:?}",self.flags.state));
+            // self.logger.borrow_mut().add_entry(
+            //     EntryCategory::Debug,
+            //     format!("FLAGS: {:?}", self.flags.state),
+            // );
 
             self.opcode_latch0
                 .load(self.opcode_rom0.read(opcode_addr).unwrap());
@@ -923,7 +924,9 @@ impl CpuState {
             self.bus_val = self.bout_value();
 
             // NOTE: update halt on low clock to reflect hardware
-            if self.get_opcode_output().get_bout() == 15 { self.halt = true };
+            if self.get_opcode_output().get_bout() == 15 {
+                self.halt = true
+            };
         }
 
         self.logger

@@ -4,6 +4,8 @@ use core::fmt::Display;
 pub enum EntryCategory {
     Debug,
     Fatal,
+    Ram,
+    Aout,
 }
 
 impl Display for EntryCategory {
@@ -11,6 +13,8 @@ impl Display for EntryCategory {
         match self {
             EntryCategory::Debug => write!(f, "DBG"),
             EntryCategory::Fatal => write!(f, "FTL"),
+            EntryCategory::Ram => write!(f, "RAM"),
+            EntryCategory::Aout => write!(f, "AOUT"),
         }
     }
 }

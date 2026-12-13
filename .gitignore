@@ -7,3 +7,5 @@ build/
 .direnv/
 .cache/
 logs/
+
+inspector_logs/

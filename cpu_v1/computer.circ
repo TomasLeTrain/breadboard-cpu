@@ -1572,6 +1572,9 @@
       <a name="facing" val="east"/>
       <a name="label" val="nB_WRITE"/>
     </comp>
+    <comp lib="0" loc="(5970,2190)" name="Tunnel">
+      <a name="label" val="CLK_3"/>
+    </comp>
     <comp lib="0" loc="(5970,3010)" name="Tunnel">
       <a name="facing" val="east"/>
       <a name="label" val="SP_CNT"/>
@@ -1684,7 +1687,7 @@
     </comp>
     <comp lib="0" loc="(6060,1830)" name="Tunnel">
       <a name="facing" val="east"/>
-      <a name="label" val="nCLK_2"/>
+      <a name="label" val="RAM_WE_PART1"/>
     </comp>
     <comp lib="0" loc="(6070,540)" name="Splitter">
       <a name="appear" val="center"/>
@@ -1710,13 +1713,13 @@
       <a name="width" val="8"/>
     </comp>
     <comp lib="0" loc="(6080,2310)" name="Tunnel">
-      <a name="label" val="nRAM_WE"/>
+      <a name="label" val="RAM_WE_PART1"/>
     </comp>
     <comp lib="0" loc="(6080,2340)" name="Tunnel">
       <a name="label" val="MEM_WRITE"/>
     </comp>
     <comp lib="0" loc="(6080,2370)" name="Tunnel">
-      <a name="label" val="RAM_WE_CLK"/>
+      <a name="label" val="CLK_2"/>
     </comp>
     <comp lib="0" loc="(6080,2800)" name="Tunnel">
       <a name="label" val="ABUS_MSB"/>
@@ -1754,7 +1757,7 @@
       <a name="width" val="8"/>
     </comp>
     <comp lib="0" loc="(6120,1880)" name="Tunnel">
-      <a name="label" val="RAM_WE_CLK"/>
+      <a name="label" val="nRAM_WE"/>
     </comp>
     <comp lib="0" loc="(6120,2030)" name="Tunnel">
       <a name="label" val="nPC_LOAD_HIGH"/>
@@ -3912,6 +3915,9 @@
     <comp lib="6" loc="(5590,1350)" name="Hex Digit Display"/>
     <comp lib="6" loc="(5630,1350)" name="Hex Digit Display"/>
     <comp lib="6" loc="(5850,1240)" name="LedBar"/>
+    <comp lib="6" loc="(5970,2190)" name="LED">
+      <a name="facing" val="east"/>
+    </comp>
     <comp lib="6" loc="(6030,360)" name="LedBar"/>
     <comp lib="6" loc="(6090,1240)" name="LedBar"/>
     <comp lib="6" loc="(6100,1510)" name="LedBar"/>

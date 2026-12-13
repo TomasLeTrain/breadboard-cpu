@@ -76,6 +76,8 @@ impl Inspector {
         let logger = Rc::new(RefCell::new(Logger::new(vec![
             EntryCategory::Debug,
             EntryCategory::Fatal,
+            EntryCategory::Aout,
+            EntryCategory::Ram,
         ])));
 
         let mut cpu_state = CpuState::new(Rc::clone(&logger));
@@ -221,7 +223,7 @@ fn main() {
         // run sim until halt or mismatch
         if buffer.starts_with('R') {
             let params: Vec<_> = buffer.split(' ').collect();
-            println!("DEBUG: {params:#?}");
+            // println!("DEBUG: {params:#?}");
 
             if params.len() == 2
                 && let Ok(num_cycles) = params[1].trim().parse::<u32>()

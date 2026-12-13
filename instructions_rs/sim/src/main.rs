@@ -38,12 +38,11 @@ fn main() {
     let logger = Rc::new(RefCell::new(Logger::new(vec![
         EntryCategory::Debug,
         EntryCategory::Fatal,
+        EntryCategory::Aout,
+        EntryCategory::Ram,
     ])));
     #[cfg(not(debug_assertions))]
-    let logger = Rc::new(RefCell::new(Logger::new(vec![
-        // EntryCategory::Debug,
-        // EntryCategory::Fatal,
-    ])));
+    let logger = Rc::new(RefCell::new(Logger::new(vec![])));
 
     let mut state = CpuState::new(logger);
 
