@@ -888,10 +888,10 @@ impl CpuState {
             // );
 
             diagnostic_from_addr(opcode_addr, &self.istr_set);
-            // self.logger.borrow_mut().add_entry(
-            //     EntryCategory::Debug,
-            //     format!("FLAGS: {:?}", self.flags.state),
-            // );
+            self.logger.borrow_mut().add_entry(
+                EntryCategory::Debug,
+                format!("FLAGS: {:?}", self.flags.state),
+            );
 
             self.opcode_latch0
                 .load(self.opcode_rom0.read(opcode_addr).unwrap());
