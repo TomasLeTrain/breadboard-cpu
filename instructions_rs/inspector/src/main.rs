@@ -127,8 +127,10 @@ impl Inspector {
         sim_match &= sim_hardware_state.halt == hardware_state.halt;
         // hardware clock goes at double frequency, won't match
         // sim_match &= sim_hardware_state.clk_on == hardware_state.clock_on;
-        // NOTE: only check bus on high clock because adc and similar instructions change flags on write, changing the bus after the operation is performed
-        if let Some(bus) = sim_hardware_state.bus {
+        // NOTE: only check bus on low clock because adc and similar instructions change flags on write, changing the bus after the operation is performed
+        if let Some(bus) = sim_hardware_state.bus
+            && !sim_hardware_state.clk_on
+        {
             sim_match &= bus == hardware_state.bus;
         }
         if let Some(addr) = sim_hardware_state.addr {

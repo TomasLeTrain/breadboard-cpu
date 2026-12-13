@@ -1,0 +1,529 @@
+sim matches - 17021
+DBG: low to high clk
+DBG: reset STEP
+sim matches - 17022
+DBG: high to low clk
+DBG: opcode_addr: c068
+opcode: Step 0, Ir: Unknown
+istr: Instruction {
+    istr_type: PopReg(
+        Y,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 209,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "pop Y",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        SpAddr,
+                        YWrite,
+                        PcCnt,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        SpInc,
+                    ],
+                    size: 1,
+                },
+                StepTemplate {
+                    arr: [
+                        Reset,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 7, Addr: 3
+raw_data: 6175
+DBG: FLAGS: Some(6)
+DBG: load 1f into OPCODE_LATCH1
+DBG: load 18 into OPCODE_LATCH2
+DBG: aout value Some(10) from PC
+DBG: rom read: Some(d2) from 10
+sim matches - 17023
+DBG: low to high clk
+DBG: load d2 into IR
+sim matches - 17024
+DBG: high to low clk
+DBG: opcode_addr: c261
+opcode: Step 1, Template Step 0, Ir: 210
+istr: Instruction {
+    istr_type: PopReg(
+        Z,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 210,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "pop Z",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        SpAddr,
+                        ZWrite,
+                        PcCnt,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        SpInc,
+                    ],
+                    size: 1,
+                },
+                StepTemplate {
+                    arr: [
+                        Reset,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 6, Addr: 1, PcCnt: 1
+raw_data: 18459
+DBG: FLAGS: Some(6)
+DBG: load 1b into OPCODE_LATCH1
+DBG: load 48 into OPCODE_LATCH2
+DBG: increment PC
+DBG: aout value Some(ffde) from SP
+DBG: ram read Some(10) from 7fde
+sim matches - 17025
+DBG: low to high clk
+DBG: load 10 into Z
+sim matches - 17026
+DBG: high to low clk
+DBG: opcode_addr: c262
+opcode: Step 2, Template Step 1, Ir: 210
+istr: Instruction {
+    istr_type: PopReg(
+        Z,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 210,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "pop Z",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        SpAddr,
+                        ZWrite,
+                        PcCnt,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        SpInc,
+                    ],
+                    size: 1,
+                },
+                StepTemplate {
+                    arr: [
+                        Reset,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Misc: 3, FlagSelect: 3
+raw_data: 42496
+DBG: FLAGS: Some(6)
+DBG: load 0 into OPCODE_LATCH1
+DBG: load a6 into OPCODE_LATCH2
+sim matches - 17027
+DBG: low to high clk
+DBG: increment SP
+sim matches - 17028
+DBG: high to low clk
+DBG: opcode_addr: c263
+opcode: Step 3, Template Step 2, Ir: 210
+istr: Instruction {
+    istr_type: PopReg(
+        Z,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 210,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "pop Z",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        SpAddr,
+                        ZWrite,
+                        PcCnt,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        SpInc,
+                    ],
+                    size: 1,
+                },
+                StepTemplate {
+                    arr: [
+                        Reset,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Misc: 2
+raw_data: 8192
+DBG: FLAGS: Some(6)
+DBG: load 0 into OPCODE_LATCH1
+DBG: load 20 into OPCODE_LATCH2
+sim matches - 17029
+DBG: low to high clk
+DBG: reset STEP
+sim matches - 17030
+DBG: high to low clk
+DBG: opcode_addr: c260
+opcode: Step 0, Ir: Unknown
+istr: Instruction {
+    istr_type: PopReg(
+        Z,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 210,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "pop Z",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        SpAddr,
+                        ZWrite,
+                        PcCnt,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        SpInc,
+                    ],
+                    size: 1,
+                },
+                StepTemplate {
+                    arr: [
+                        Reset,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 7, Addr: 3
+raw_data: 6175
+DBG: FLAGS: Some(6)
+DBG: load 1f into OPCODE_LATCH1
+DBG: load 18 into OPCODE_LATCH2
+DBG: aout value Some(11) from PC
+DBG: rom read: Some(ce) from 11
+sim matches - 17031
+DBG: low to high clk
+DBG: load ce into IR
+sim matches - 17032
+DBG: high to low clk
+DBG: opcode_addr: c351
+opcode: Step 1, Template Step 0, Ir: 206
+istr: Instruction {
+    istr_type: PopReg(
+        A,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 206,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "pop A",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        SpAddr,
+                        AWrite,
+                        PcCnt,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        SpInc,
+                    ],
+                    size: 1,
+                },
+                StepTemplate {
+                    arr: [
+                        Reset,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 8, Addr: 1, PcCnt: 1
+raw_data: 18584
+DBG: FLAGS: Some(6)
+DBG: load 98 into OPCODE_LATCH1
+DBG: load 48 into OPCODE_LATCH2
+DBG: increment PC
+DBG: aout value Some(ffdf) from SP
+DBG: ram read Some(55) from 7fdf
+sim matches - 17033
+DBG: low to high clk
+DBG: load 55 into A
+sim matches - 17034
+DBG: high to low clk
+DBG: opcode_addr: c352
+opcode: Step 2, Template Step 1, Ir: 206
+istr: Instruction {
+    istr_type: PopReg(
+        A,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 206,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "pop A",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        SpAddr,
+                        AWrite,
+                        PcCnt,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        SpInc,
+                    ],
+                    size: 1,
+                },
+                StepTemplate {
+                    arr: [
+                        Reset,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Misc: 3, FlagSelect: 3
+raw_data: 42496
+DBG: FLAGS: Some(6)
+DBG: load 0 into OPCODE_LATCH1
+DBG: load a6 into OPCODE_LATCH2
+sim matches - 17035
+DBG: low to high clk
+DBG: increment SP
+sim matches - 17036
+DBG: high to low clk
+DBG: opcode_addr: c353
+opcode: Step 3, Template Step 2, Ir: 206
+istr: Instruction {
+    istr_type: PopReg(
+        A,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 206,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "pop A",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        SpAddr,
+                        AWrite,
+                        PcCnt,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        SpInc,
+                    ],
+                    size: 1,
+                },
+                StepTemplate {
+                    arr: [
+                        Reset,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Misc: 2
+raw_data: 8192
+DBG: FLAGS: Some(6)
+DBG: load 0 into OPCODE_LATCH1
+DBG: load 20 into OPCODE_LATCH2
+sim matches - 17037
+DBG: low to high clk
+DBG: reset STEP
+sim matches - 17038
+DBG: high to low clk
+DBG: opcode_addr: c350
+opcode: Step 0, Ir: Unknown
+istr: Instruction {
+    istr_type: PopReg(
+        A,
+    ),
+    opcode: Some(
+        InstructionOpcode {
+            ir: 206,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "pop A",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        MemRead,
+                        SpAddr,
+                        AWrite,
+                        PcCnt,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        SpInc,
+                    ],
+                    size: 1,
+                },
+                StepTemplate {
+                    arr: [
+                        Reset,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 3, Write: 7, Addr: 3
+raw_data: 6175
+DBG: FLAGS: Some(6)
+DBG: load 1f into OPCODE_LATCH1
+DBG: load 18 into OPCODE_LATCH2
+DBG: aout value Some(12) from PC
+DBG: rom read: Some(ff) from 12
+sim matches - 17039
+DBG: low to high clk
+DBG: load ff into IR
+sim matches - 17040
+DBG: high to low clk
+DBG: opcode_addr: e379
+opcode: Step 1, Template Step 0, Ir: 255
+istr: Instruction {
+    istr_type: Halt,
+    opcode: Some(
+        InstructionOpcode {
+            ir: 255,
+            ir2: None,
+        },
+    ),
+    overrides: [],
+    name: "halt",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        Halt,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 15
+raw_data: 120
+DBG: FLAGS: Some(6)
+DBG: load 78 into OPCODE_LATCH1
+DBG: load 0 into OPCODE_LATCH2
+sim mismatch - sim: HardwareState {
+    clk_on: false,
+    bus: None,
+    addr: None,
+    halt: false,
+}, hardware: HardwareState {
+    clock_count: 17041,
+    clock_on: false,
+    addr: 0,
+    bus: 0,
+    halt: true,
+}
+
+

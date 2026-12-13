@@ -845,8 +845,7 @@ impl CpuState {
         match self.get_opcode_output().get_bout() {
             0..=3 => (),
             4 => self.mar.increment(), // MRcnt
-            5..=14 => (),
-            15 => self.halt = true, // Halt
+            5..=15 => (),
             _ => unreachable!(),
         };
     }
@@ -922,6 +921,9 @@ impl CpuState {
             // NOTE; must update addr first since bus depends on it
             self.addr_val = self.addr_value();
             self.bus_val = self.bout_value();
+
+            // NOTE: update halt on low clock to reflect hardware
+            if self.get_opcode_output().get_bout() == 15 { self.halt = true };
         }
 
         self.logger

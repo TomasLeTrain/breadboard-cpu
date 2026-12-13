@@ -1,0 +1,92 @@
+raw_data: 188
+DBG: FLAGS: Some(8)
+DBG: load bc into OPCODE_LATCH1
+DBG: load 0 into OPCODE_LATCH2
+DBG: bout Some(0) from Y
+sim matches - 11087
+DBG: low to high clk
+DBG: load 0 into B
+sim matches - 11088
+DBG: high to low clk
+DBG: opcode_addr: 12428
+opcode: Step 4, Template Step 2, Ir: 49, Ir2: 8
+istr: Instruction {
+    istr_type: MathReg {
+        math_type: AddCarry,
+        lhs: X,
+        rhs: Y,
+    },
+    opcode: Some(
+        InstructionOpcode {
+            ir: 49,
+            ir2: Some(
+                8,
+            ),
+        },
+    ),
+    overrides: [
+        Flag,
+    ],
+    name: "adc X, Y",
+    template: Simple(
+        InstructionTemplate(
+            [
+                StepTemplate {
+                    arr: [
+                        XBout,
+                        AWrite,
+                        PcCnt,
+                    ],
+                    size: 3,
+                },
+                StepTemplate {
+                    arr: [
+                        YBout,
+                        BWrite,
+                    ],
+                    size: 2,
+                },
+                StepTemplate {
+                    arr: [
+                        FAluBout,
+                        FlagWriteAlu,
+                        XWrite,
+                        FlagCarry,
+                    ],
+                    size: 4,
+                },
+                StepTemplate {
+                    arr: [
+                        Reset,
+                    ],
+                    size: 1,
+                },
+            ],
+        ),
+    ),
+}
+output: Bout: 13, Write: 13, Misc: 1, FlagSelect: 1
+raw_data: 34029
+DBG: FLAGS: Some(8)
+DBG: load ed into OPCODE_LATCH1
+DBG: load 84 into OPCODE_LATCH2
+sim matches - 11089
+DBG: low to high clk
+DBG: load 1 into X
+DBG: load 2 into FLAGS
+sim mismatch - sim: HardwareState {
+    clk_on: true,
+    bus: Some(
+        1,
+    ),
+    addr: None,
+    halt: false,
+}, hardware: HardwareState {
+    clock_count: 11090,
+    clock_on: false,
+    addr: 0,
+    bus: 0,
+    halt: false,
+}
+
+
