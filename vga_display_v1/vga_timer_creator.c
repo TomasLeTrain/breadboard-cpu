@@ -46,7 +46,7 @@ uint8_t getInstruction(uint32_t addr) {
       result &= ~nY_CNT;
   }
 
-  if (drawing_line && x == 48) {
+  if (drawing_line && x == 49) {
     // incrementing now puts x to zero on next clock, meaning that by 49 it will
     // be clocking data for 0
     result &= ~nX_CNT;
@@ -58,8 +58,10 @@ uint8_t getInstruction(uint32_t addr) {
   if (490 <= y && y < 492)
     result |= VSYNC;
 
-  if (x == 49 && y == 524) {
+  // if (x == 49 && y == 524) {
+  if (x == 48 && y == 524) {
     result &= ~nY_RESET;
+    result &= ~nROM_RESET;
   }
 
   if (y >= 525) {
